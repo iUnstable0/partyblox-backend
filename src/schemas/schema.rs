@@ -1,36 +1,28 @@
-use juniper::{
-    EmptyMutation, EmptySubscription, FieldResult, GraphQLEnum,
-    GraphQLInputObject, GraphQLObject, ScalarValue,
-};
+use async_graphql::{InputObject, SimpleObject, EmptySubscription};
 
-#[derive(GraphQLObject)]
-#[graphql(description = "A humanoid creature in the Star Wars universe")]
+use crate::handler::mutation_handler::Mutation;
+
+#[derive(SimpleObject)]
 struct Member {
-    id: i32,
+    id: String,
     name: String,
 }
 
-pub struct QueryRoot;
-
-#[juniper::graphql_object]
-// #[graphql(context = Context)]
-impl QueryRoot {
-    fn members() -> Vec<Member> {
-        vec![
-            Member {
-                id: 1,
-                name: "Luke Skywalker".to_string(),
-            },
-            Member {
-                id: 2,
-                name: "Darth Vader".to_string(),
-            },
-        ]
-    }
+#[derive(SimpleObject)]
+pub struct User {
+    pub _id: String,
+    pub username: String,
+    pub password: String,
+    pub session: String,
+    pub password_session: String,
+    pub tier: i8,
+    pub created_at: String,
 }
 
-pub type Schema = juniper::RootNode<'static, QueryRoot, EmptyMutation, EmptySubscription>;
-
-pub fn create_schema() -> Schema {
-    Schema::new(QueryRoot {}, EmptyMutation::new(), EmptySubscription::new())
+#[derive(InputObject)]
+pub struct NewUser {
+    pub username: String,
+    pub password: String,
 }
+
+pub type Schema = async_graphql::Schema<Query, Mutation, Subscription>;

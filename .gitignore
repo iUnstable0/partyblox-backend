@@ -1,3 +1,9 @@
+#// Ignore .idea/copilot/chatSessions and its content
+.idea/copilot/chatSessions
+.idea/copilot/chatSessions/*
+*.xd
+*.lck
+
 # Created by https://www.toptal.com/developers/gitignore/api/macos,jetbrains+all,rust
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos,jetbrains+all,rust
 

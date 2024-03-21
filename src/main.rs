@@ -4,15 +4,32 @@ use dotenv::dotenv;
 use std::env;
 
 use actix_cors::Cors;
-use actix_web::{get, middleware, route, web, App, HttpResponse, HttpServer, Responder};
-use actix_web_lab::respond::Html;
-use juniper::http::{graphiql::graphiql_source, GraphQLRequest};
+use actix_web::{get, guard, middleware, route, web, App, HttpResponse, HttpServer, Responder};
+// use actix_web_lab::respond::Html;
 
+use async_graphql::{
+    http::{playground_source, GraphQLPlaygroundConfig},
+    EmptySubscription, Schema,
+};
+use async_graphql_actix_web::{GraphQLRequest, GraphQLResponse};
+
+use config::mongo::MongoDB;
+
+use schemas::schema::create_schema;
+
+use handler::mutation_handler::Mutation;
+use handler::query_handler::Query;
+
+
+// use juniper::http::{graphiql::graphiql_source, GraphQLRequest};
+
+mod config;
+mod handler;
 mod models;
 mod routes;
 mod schemas;
 
-use crate::schemas::schema::{create_schema, Schema};
+// use crate::schemas::schema::{create_schema, Schema};
 
 #[get("/graphiql")]
 async fn graphql_playground() -> impl Responder {
@@ -47,7 +64,7 @@ async fn main() -> std::io::Result<()> {
             .wrap(Cors::permissive())
             .wrap(middleware::Logger::default())
     })
-    .bind(("127.0.0.1", 8080))?
+    .bind(("127.0.0.1", port.parse().expect("Can't parse port")))?
     .run()
     .await
 }
