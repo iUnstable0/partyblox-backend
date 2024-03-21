@@ -1,6 +1,8 @@
-use async_graphql::{InputObject, SimpleObject, EmptySubscription};
+use async_graphql::{EmptySubscription, InputObject, Schema, SimpleObject};
+use std::io::Empty;
 
 use crate::handler::mutation_handler::Mutation;
+use crate::handler::query_handler::Query;
 
 #[derive(SimpleObject)]
 struct Member {
@@ -12,9 +14,6 @@ struct Member {
 pub struct User {
     pub _id: String,
     pub username: String,
-    pub password: String,
-    pub session: String,
-    pub password_session: String,
     pub tier: i8,
     pub created_at: String,
 }
@@ -25,4 +24,4 @@ pub struct NewUser {
     pub password: String,
 }
 
-pub type Schema = async_graphql::Schema<Query, Mutation, Subscription>;
+pub type AppSchema = Schema<Query, Mutation, EmptySubscription>;

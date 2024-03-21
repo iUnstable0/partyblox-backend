@@ -1,12 +1,15 @@
 use dotenv::dotenv;
 use futures::TryStreamExt;
+use std::{env, io::Error};
+
 use mongodb::{
     bson::{doc, oid::ObjectId},
     Client, Collection, Database,
 };
-use std::{env, io::Error};
 
-use crate::models::user_model::User as UserModel;
+// use async_graphql::{Context, FieldResult};
+
+use crate::models::user_model::UserModel;
 use crate::schemas::schema::{NewUser, User};
 
 pub struct MongoDB {
@@ -42,8 +45,8 @@ impl MongoDB {
             password: new_user.password.clone(),
             session: new_user.session.clone(),
             password_session: new_user.password_session.clone(),
-            tier: new_user.tier.clone(),
-            created_at: new_user.created_at.clone(),
+            tier: new_user.tier,
+            created_at: new_user.created_at,
         };
 
         let col = MongoDB::collection::<UserModel>(self, "users");
@@ -53,13 +56,28 @@ impl MongoDB {
             .expect("Error inserting new user");
 
         Ok(User {
-            _id: data.inserted_id.as_object_id().unwrap().to_string(),
+            _id: data.inserted_id.as_object_id().unwrap().to_hex(),
             username: new_user.username.clone(),
-            password: new_user.password.clone(),
-            session: new_user.session.clone(),
-            password_session: new_user.password_session.clone(),
-            tier: new_user.tier.clone(),
-            created_at: new_user.created_at.clone().to_string(),
+            tier: new_user.tier,
+            created_at: new_user.created_at.to_rfc3339(),
         })
+    }
+
+    pub async fn get_users(&self) -> Result<Vec<User>, Error> {
+        let col = MongoDB::collection::<UserModel>(self, "users");
+        let mut cursors = col
+            .find(None, None)
+            .await
+            .expect("Error getting users from database");
+        let mut users: Vec<User> = Vec::new();
+        while let Some(user) = cursors
+            .try_next()
+            .await
+            .expect("Error mapping through cursor")
+        {
+            users.push(user.to_user());
+        }
+
+        Ok(users)
     }
 }

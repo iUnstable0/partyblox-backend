@@ -4,22 +4,25 @@ use dotenv::dotenv;
 use std::env;
 
 use actix_cors::Cors;
-use actix_web::{get, guard, middleware, route, web, App, HttpResponse, HttpServer, Responder};
+use actix_web::{
+    get, guard, middleware, route,
+    web::{self, Data},
+    App, HttpResponse, HttpServer, Responder,
+};
 // use actix_web_lab::respond::Html;
 
 use async_graphql::{
     http::{playground_source, GraphQLPlaygroundConfig},
     EmptySubscription, Schema,
 };
-use async_graphql_actix_web::{GraphQLRequest, GraphQLResponse};
+use async_graphql_actix_web::{GraphQL, GraphQLRequest, GraphQLResponse};
 
 use config::mongo::MongoDB;
-
-use schemas::schema::create_schema;
 
 use handler::mutation_handler::Mutation;
 use handler::query_handler::Query;
 
+use schemas::schema::AppSchema;
 
 // use juniper::http::{graphiql::graphiql_source, GraphQLRequest};
 
@@ -31,35 +34,41 @@ mod schemas;
 
 // use crate::schemas::schema::{create_schema, Schema};
 
-#[get("/graphiql")]
-async fn graphql_playground() -> impl Responder {
-    Html(graphiql_source("/graphql", None))
+async fn index(schema: Data<AppSchema>, req: GraphQLRequest) -> GraphQLResponse {
+    schema.execute(req.into_inner()).await.into()
 }
 
-#[route("/graphql", method = "GET", method = "POST")]
-async fn graphql(st: web::Data<Schema>, data: web::Json<GraphQLRequest>) -> impl Responder {
-    let user = data.execute(&st, &()).await;
-    HttpResponse::Ok().json(user)
+async fn graphql_playground() -> HttpResponse {
+    HttpResponse::Ok()
+        .content_type("text/html; charset=utf-8")
+        .body(playground_source(GraphQLPlaygroundConfig::new("/")))
 }
 
-#[tokio::main]
+#[actix_web::main]
 async fn main() -> std::io::Result<()> {
     dotenv().ok();
 
     env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
 
-    let schema = std::sync::Arc::new(create_schema());
+    let db = MongoDB::init().await;
+    let schema_data = Schema::build(Query, Mutation, EmptySubscription)
+        .data(db)
+        .finish();
 
     let port = env::var("PORT").unwrap_or_else(|_| "3000".to_string());
 
     log::info!("Starting server at http://127.0.0.1:{}", port);
-    log::info!("Playground running at http://127.0.0.1:{}/graphiql", port);
+    log::info!("Playground running at http://127.0.0.1:{}", port);
 
     HttpServer::new(move || {
         App::new()
-            .app_data(web::Data::from(schema.clone()))
-            .service(graphql)
-            .service(graphql_playground)
+            .app_data(Data::new(schema_data.clone()))
+            .service(web::resource("/").guard(guard::Post()).to(index))
+            .service(
+                web::resource("/")
+                    .guard(guard::Get())
+                    .to(graphql_playground),
+            )
             .service(routes::ping::ping)
             .wrap(Cors::permissive())
             .wrap(middleware::Logger::default())

@@ -1,9 +1,9 @@
 use crate::{
     config::mongo::MongoDB,
-    models::user_model::User as UserModel,
+    models::user_model::UserModel,
     schemas::schema::{NewUser, User},
 };
-use async_graphql::{Context, EmptySubscription, FieldResult, Object, Schema};
+use async_graphql::{Context, FieldResult, Object};
 use uuid::Uuid;
 
 pub struct Mutation;
