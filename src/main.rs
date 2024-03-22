@@ -9,7 +9,6 @@ use actix_web::{
     web::{self, Data},
     App, HttpResponse, HttpServer, Responder,
 };
-// use actix_web_lab::respond::Html;
 
 use async_graphql::{
     http::{playground_source, GraphQLPlaygroundConfig},
@@ -17,22 +16,17 @@ use async_graphql::{
 };
 use async_graphql_actix_web::{GraphQL, GraphQLRequest, GraphQLResponse};
 
-use config::mongo::MongoDB;
-
-use handler::mutation_handler::Mutation;
-use handler::query_handler::Query;
-
-use schemas::schema::AppSchema;
-
-// use juniper::http::{graphiql::graphiql_source, GraphQLRequest};
-
 mod config;
 mod handler;
 mod models;
 mod routes;
 mod schemas;
 
-// use crate::schemas::schema::{create_schema, Schema};
+use config::mongo::MongoDB;
+
+use handler::{mutation_handler::Mutation, query_handler::Query};
+
+type AppSchema = Schema<Query, Mutation, EmptySubscription>;
 
 async fn index(schema: Data<AppSchema>, req: GraphQLRequest) -> GraphQLResponse {
     schema.execute(req.into_inner()).await.into()

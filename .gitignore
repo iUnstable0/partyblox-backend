@@ -1,6 +1,4 @@
 #// Ignore .idea/copilot/chatSessions and its content
-.idea/copilot/chatSessions
-.idea/copilot/chatSessions/*
 *.xd
 *.lck
 
@@ -145,3 +143,4 @@ target/
 *.pdb
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,jetbrains+all,rust
+/.idea/copilot

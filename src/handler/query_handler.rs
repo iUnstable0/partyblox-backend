@@ -1,7 +1,7 @@
 use crate::{
     config::mongo::MongoDB,
-    models::user_model::UserModel,
-    schemas::schema::{NewUser, User},
+    models::user::UserModel,
+    schemas::schema::{User},
 };
 use async_graphql::{Context, FieldResult, Object};
 
