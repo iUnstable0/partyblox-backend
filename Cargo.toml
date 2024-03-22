@@ -17,8 +17,12 @@ dotenv = "0.15.0"
 chrono = "0.4.35"
 serde = "1.0.197"
 async-graphql = "7.0.3"
+async-graphql-actix-web = "7.0.3"
+argon2 = "0.5.3"
+jsonwebtoken = "9.3.0"
+thiserror = "1.0.58"
 
 tokio = { version = "1.36.0", features = ["rt", "rt-multi-thread"] }
 mongodb = { version = "2.8.2", default-features = false, features = ["async-std-runtime", "bson-chrono-0_4"] }
 uuid = { version = "1.8.0", features = ["v4"] }
-async-graphql-actix-web = "7.0.3"
+actix-identity = "0.7.1"
