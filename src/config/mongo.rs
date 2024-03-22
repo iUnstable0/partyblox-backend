@@ -13,21 +13,20 @@
 //                 ||----w |
 //                 ||     ||
 
-use dotenv::dotenv;
 use futures::TryStreamExt;
 use std::{env, io::Error};
 
 use mongodb::{
     bson::{doc, oid::ObjectId},
+    error::Error as MongoError,
     Client, Collection, Database,
 };
 
-use crate::models::index_creator::IndexCreator;
+use crate::models::{
+    index_creator::IndexCreator, suspended_token::SuspendedTokenModel, user::UserModel,
+};
 
-use crate::models::suspended_token::SuspendedTokenModel;
-use crate::models::user::UserModel;
-
-use crate::schemas::schema::User;
+use crate::graphql::schemas::schema::User;
 
 pub struct MongoDB {
     db: Database,
@@ -35,7 +34,7 @@ pub struct MongoDB {
 
 impl MongoDB {
     pub async fn init() -> Self {
-        dotenv().ok();
+        dotenv::dotenv().ok();
 
         let uri = match env::var("MONGODB_CONNECTION_STRING") {
             Ok(v) => v.to_string(),
@@ -61,7 +60,7 @@ impl MongoDB {
         collection
     }
 
-    pub async fn register(&self, new_user: UserModel) -> Result<User, Error> {
+    pub async fn register(&self, new_user: UserModel) -> Result<User, MongoError> {
         let new_doc = UserModel {
             _id: None,
             email: new_user.email.clone(),
@@ -73,25 +72,33 @@ impl MongoDB {
             created_at: new_user.created_at,
         };
 
-        let data = MongoDB::collection::<UserModel>(self, "users")
+        // let data = MongoDB::collection::<UserModel>(self, "users")
+        //     .await
+        //     .insert_one(new_doc, None)
+        //     .await;
+
+        match MongoDB::collection::<UserModel>(self, "users")
             .await
             .insert_one(new_doc, None)
             .await
-            .expect("Error inserting new user");
-
-        Ok(User {
-            _id: data.inserted_id.as_object_id().unwrap().to_hex(),
-            email: new_user.email.clone(),
-            username: new_user.username.clone(),
-            tier: new_user.tier,
-            created_at: new_user.created_at.to_rfc3339(),
-        })
+        {
+            Ok(data) => Ok(User {
+                _id: data.inserted_id.as_object_id().unwrap().to_hex(),
+                email: new_user.email.clone(),
+                username: new_user.username.clone(),
+                session: new_user.session.clone(),
+                password_session: new_user.password_session.clone(),
+                tier: new_user.tier,
+                created_at: new_user.created_at.to_rfc3339(),
+            }),
+            Err(e) => Err(e),
+        }
     }
 
     pub async fn suspend_token(
         &self,
         new_suspended_token: SuspendedTokenModel,
-    ) -> Result<(), Error> {
+    ) -> Result<(), MongoError> {
         let new_doc = SuspendedTokenModel {
             _id: None,
             token: new_suspended_token.token,
@@ -106,13 +113,14 @@ impl MongoDB {
         Ok(())
     }
 
-    pub async fn get_users(&self) -> Result<Vec<User>, Error> {
+    pub async fn get_users(&self) -> Result<Vec<User>, MongoError> {
         let col = MongoDB::collection::<UserModel>(self, "users").await;
         let mut cursors = col
             .find(None, None)
             .await
             .expect("Error getting users from database");
         let mut users: Vec<User> = Vec::new();
+
         while let Some(user) = cursors
             .try_next()
             .await

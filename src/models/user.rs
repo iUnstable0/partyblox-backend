@@ -9,7 +9,7 @@ use mongodb::{
 
 use crate::models::index_creator::IndexCreator;
 
-use crate::schemas::schema::User;
+use crate::graphql::schemas::schema::User;
 
 impl UserModel {
     pub fn sanitize(&self) -> User {
@@ -20,6 +20,8 @@ impl UserModel {
                 .map_or(String::from("None"), |id| id.to_hex()),
             email: self.email.clone(),
             username: self.username.clone(),
+            session: self.session.clone(),
+            password_session: self.password_session.clone(),
             tier: self.tier,
             created_at: self.created_at.to_rfc3339(),
         }

@@ -1,8 +1,4 @@
-use crate::{
-    config::mongo::MongoDB,
-    models::user::UserModel,
-    schemas::schema::{User},
-};
+use crate::{config::mongo::MongoDB, graphql::schemas::schema::User, models::user::UserModel};
 use async_graphql::{Context, FieldResult, Object};
 
 pub struct Query;

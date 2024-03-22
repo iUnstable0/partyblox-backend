@@ -1,6 +1,5 @@
-extern crate dotenv;
+// extern crate dotenv;
 
-use dotenv::dotenv;
 use std::env;
 
 use actix_cors::Cors;
@@ -17,14 +16,15 @@ use async_graphql::{
 use async_graphql_actix_web::{GraphQL, GraphQLRequest, GraphQLResponse};
 
 mod config;
-mod handler;
+mod errors;
+mod graphql;
+mod jwt;
 mod models;
 mod routes;
-mod schemas;
 
 use config::mongo::MongoDB;
 
-use handler::{mutation_handler::Mutation, query_handler::Query};
+use graphql::handler::{mutation_handler::Mutation, query_handler::Query};
 
 type AppSchema = Schema<Query, Mutation, EmptySubscription>;
 
@@ -40,7 +40,7 @@ async fn graphql_playground() -> HttpResponse {
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
-    dotenv().ok();
+    dotenv::dotenv().ok();
 
     env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
 

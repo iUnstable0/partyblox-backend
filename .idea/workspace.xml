@@ -8,20 +8,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64f3e2c7-1166-42a3-9cbd-adff06b2019d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/models/index_creator.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/invite_key.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/models/suspended_token.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot/chatSessions/00000000000.xd" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/copilot/chatSessions/00000000000.xd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot/chatSessions/xd.lck" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/copilot/chatSessions/xd.lck" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/errors.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/graphql/mod.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/jwt/manager.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/jwt/mod.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/jwt/model.rs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/jwt/token.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/config/mongo.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/mongo.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/handler/mutation_handler.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/handler/mutation_handler.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/handler/query_handler.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/handler/query_handler.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/handler/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/mod.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/handler/mutation_handler.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/mutation_handler.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/handler/query_handler.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/query_handler.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/models/user_model.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/user.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/schemas/schema.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/schemas/schema.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/models/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/models/user.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/schemas/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/schemas/mod.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/schemas/schema.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/schemas/schema.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,6 +66,8 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Cargo.Build `run`.executor": "Run",
+    "Cargo.run.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.rust.reset.selective.auto.import": "true",
@@ -79,8 +84,37 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/graphql" />
+    </key>
+  </component>
   <component name="RsExternalLinterProjectSettings">
     <option name="runOnTheFly" value="true" />
+  </component>
+  <component name="RunManager">
+    <configuration name="run" type="CargoCommandRunConfiguration" factoryName="Cargo Command" temporary="true">
+      <option name="command" value="run" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Cargo.run" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="RustProjectSettings">
     <option name="toolchainHomeDirectory" value="$USER_HOME$/.cargo/bin" />
@@ -102,10 +136,22 @@
       <workItem from="1711051752226" duration="53000" />
       <workItem from="1711051818374" duration="5673000" />
       <workItem from="1711081413173" duration="6735000" />
+      <workItem from="1711088160240" duration="18497000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
