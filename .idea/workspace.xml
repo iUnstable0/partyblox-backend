@@ -7,8 +7,9 @@
     <cargoProject FILE="$PROJECT_DIR$/Cargo.toml" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="64f3e2c7-1166-42a3-9cbd-adff06b2019d" name="Changes" comment="">
+    <list default="true" id="64f3e2c7-1166-42a3-9cbd-adff06b2019d" name="Changes" comment="remove comment">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/mongo.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/mongo.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -121,8 +122,17 @@
       <workItem from="1711051818374" duration="5673000" />
       <workItem from="1711081413173" duration="6735000" />
       <workItem from="1711088160240" duration="18497000" />
-      <workItem from="1711191009917" duration="695000" />
+      <workItem from="1711191009917" duration="1803000" />
     </task>
+    <task id="LOCAL-00001" summary="remove comment">
+      <option name="closed" value="true" />
+      <created>1711192558837</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1711192558837</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -138,5 +148,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="remove comment" />
+    <option name="LAST_COMMIT_MESSAGE" value="remove comment" />
   </component>
 </project>

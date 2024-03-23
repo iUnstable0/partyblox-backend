@@ -72,11 +72,6 @@ impl MongoDB {
             created_at: new_user.created_at,
         };
 
-        // let data = MongoDB::collection::<UserModel>(self, "users")
-        //     .await
-        //     .insert_one(new_doc, None)
-        //     .await;
-
         match MongoDB::collection::<UserModel>(self, "users")
             .await
             .insert_one(new_doc, None)
