@@ -1,5 +1,3 @@
-// extern crate dotenv;
-
 use std::env;
 
 use actix_cors::Cors;
