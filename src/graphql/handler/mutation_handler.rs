@@ -35,37 +35,6 @@ impl Mutation {
             tier: 0,
             created_at: chrono::Utc::now(),
         };
-        // 
-        // let user = db.register(new_user).await;
-        // 
-        // match user {
-        //     Ok(user) => match create_token(
-        //         Payloads::User(UserToken {
-        //             _id: user._id,
-        //             session: user.session,
-        //             password_session: user.password_session,
-        //         }),
-        //         "account".to_string(),
-        //         3 * 24,
-        //     ) {
-        //         Ok(token) => Ok(Token { bearer: token }),
-        //         Err(e) => Err(e),
-        //     },
-        //     Err(e) => {
-        //         if let Some((code, _message)) = extract_mongo_error(&e) {
-        //             if code == 11000 {
-        //                 // println!("Error: {}", _message);
-        //                 Err(ServiceError::BadRequest(
-        //                     "Email/username already taken".to_string(),
-        //                 ))
-        //             } else {
-        //                 Err(e.into())
-        //             }
-        //         } else {
-        //             Err(e.into())
-        //         }
-        //     }
-        // }
         
         let user = match db.register(new_user).await {
             Ok(user) => user,
