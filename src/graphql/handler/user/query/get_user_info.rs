@@ -24,11 +24,7 @@ pub struct FetchUserInfo {
 
 #[Object]
 impl Query {
-    pub async fn get_user_info(
-        &self,
-        ctx: &Context<'_>,
-        input: FetchUserInfo,
-    ) -> ServiceResult<User> {
+    pub async fn user(&self, ctx: &Context<'_>, input: FetchUserInfo) -> ServiceResult<User> {
         let db = &ctx.data_unchecked::<MongoDB>();
 
         db.user_get_info(&input._id).await.map_err(Into::into)
