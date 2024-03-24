@@ -7,9 +7,9 @@ use mongodb::{
     Collection, IndexModel,
 };
 
-use crate::models::index_creator::IndexCreator;
+use crate::db::models::index_creator::IndexCreator;
 
-use crate::graphql::schemas::schema::User;
+use crate::graphql::handler::user::query::get_user_info::User;
 
 impl UserModel {
     pub fn sanitize(&self) -> User {
@@ -59,15 +59,4 @@ pub struct UserModel {
     pub created_at: DateTime<Utc>,
 }
 
-impl IndexCreator for UserModel {
-    async fn create_indexes(collection: &Collection<Self>)
-    where
-        Self: Sync + Send + Unpin + Sized + 'static,
-    {
-        let indexes = Self::get_indexes();
-
-        for index in indexes {
-            collection.create_index(index, None).await.unwrap();
-        }
-    }
-}
+impl_index_creator!(UserModel);

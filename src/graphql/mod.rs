@@ -1,2 +1,4 @@
 pub mod handler;
-pub mod schemas;
+pub mod mutation;
+pub mod query;
+pub mod shared_schema;

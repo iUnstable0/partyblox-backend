@@ -13,16 +13,15 @@ use async_graphql::{
 };
 use async_graphql_actix_web::{GraphQL, GraphQLRequest, GraphQLResponse};
 
-mod config;
+mod db;
 mod errors;
 mod graphql;
 mod jwt;
-mod models;
 mod routes;
 
-use config::mongo::MongoDB;
+use db::mongo::MongoDB;
 
-use graphql::handler::{mutation_handler::Mutation, query_handler::Query};
+use graphql::{mutation::Mutation, query::Query};
 
 type AppSchema = Schema<Query, Mutation, EmptySubscription>;
 
