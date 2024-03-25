@@ -2181,6 +2181,7 @@ dependencies = [
  "argon2",
  "async-graphql",
  "async-graphql-actix-web",
+ "async-trait",
  "chrono",
  "dotenv",
  "env_logger",

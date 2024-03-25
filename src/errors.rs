@@ -94,4 +94,4 @@ impl From<JWTError> for ServiceError {
     }
 }
 
-pub type ServiceResult<V> = std::result::Result<V, crate::errors::ServiceError>;
+pub type ServiceResult<V> = Result<V, ServiceError>;

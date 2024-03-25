@@ -33,10 +33,11 @@ async fn gql(
 ) -> GraphQLResponse {
     let auth_data = http_req.extensions().get::<AuthData>().cloned().unwrap_or_default();
 
-    let mut request = req.into_inner();
-    request = request.data(auth_data.clone());
+    // println!("AUTHENTICATED! AUTH DATA IS {:?}", auth_data.clone());
 
-    println!("AUTHENTICATED! AUTH DATA IS {:?}", auth_data.clone());
+    let mut request = req.into_inner();
+    request = request.data(auth_data);
+
 
     schema.execute(request).await.into()
     // schema.execute(req.into_inner()).await.into()
