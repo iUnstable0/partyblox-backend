@@ -72,7 +72,7 @@ impl From<Argon2HashError> for ServiceError {
 }
 
 impl From<MongoDBError::Error> for ServiceError {
-    fn from(err: MongoDBError::Error) -> Self {
+    fn from(_err: MongoDBError::Error) -> Self {
         ServiceError::InternalServerError
 
         // match *err.kind {

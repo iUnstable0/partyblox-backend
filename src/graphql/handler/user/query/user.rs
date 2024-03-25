@@ -1,10 +1,11 @@
-use async_graphql::{Context, FieldResult, InputObject, Object, SimpleObject};
+use async_graphql::{Context, InputObject, Object, SimpleObject};
 
 // use auth_macro::require_auth;
 
 use crate::db::mongo::MongoDB;
 use crate::errors::ServiceResult;
 use crate::graphql::query::Query;
+use crate::auth_middleware::AuthData;
 
 #[derive(SimpleObject)]
 pub struct User {
@@ -28,6 +29,8 @@ impl Query {
     pub async fn user(&self, ctx: &Context<'_>, input: FetchUserInfo) -> ServiceResult<User> {
         let db = &ctx.data_unchecked::<MongoDB>();
 
-        db.user_get_info(&input._id).await.map_err(Into::into)
+        println!("Auth data: {:?}", ctx.data_unchecked::<AuthData>());
+
+        db.user_get_info(input._id).await.map_err(Into::into)
     }
 }

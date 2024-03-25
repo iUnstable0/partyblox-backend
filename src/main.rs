@@ -3,13 +3,13 @@
 use std::env;
 
 use actix_cors::Cors;
-use actix_web::{get, guard, middleware, route, web::{self, Data}, App, HttpRequest, HttpResponse, HttpServer, Responder, HttpMessage};
+use actix_web::{guard, web::{self, Data}, App, HttpRequest, HttpResponse, HttpServer, HttpMessage};
 
 use async_graphql::{
     http::{playground_source, GraphQLPlaygroundConfig},
     EmptySubscription, Schema,
 };
-use async_graphql_actix_web::{GraphQL, GraphQLRequest, GraphQLResponse};
+use async_graphql_actix_web::{GraphQLRequest, GraphQLResponse};
 // use auth_macro::require_auth;
 
 mod auth_middleware;
@@ -19,11 +19,9 @@ mod graphql;
 mod jwt;
 mod routes;
 
-use auth_middleware::{init_auth_data, AuthData, AuthMiddleware};
+use auth_middleware::{AuthData, AuthMiddleware};
 use db::mongo::MongoDB;
-use errors::ServiceError;
 use graphql::{mutation::Mutation, query::Query};
-use jwt::model::UserToken;
 
 type AppSchema = Schema<Query, Mutation, EmptySubscription>;
 

@@ -24,9 +24,9 @@ impl Default for AuthData {
     }
 }
 
-pub fn init_auth_data() -> AuthData {
-    AuthData::default()
-}
+// pub fn init_auth_data() -> AuthData {
+//     AuthData::default()
+// }
 
 impl<S, B> Transform<S, ServiceRequest> for AuthMiddleware
 where
@@ -95,8 +95,7 @@ where
                     }
                 }
                 // Err(_) => AuthData::default(),
-                Err(e) => {
-                    // log::error!("Error decoding token: {:?}", e);
+                Err(_) => {
                     AuthData::default()
                 }
             },

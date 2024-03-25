@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use mongodb::{
     bson::{doc, oid::ObjectId, serde_helpers::chrono_datetime_as_bson_datetime},
     options::IndexOptions,
-    Collection, IndexModel,
+    IndexModel,
 };
 
 use crate::db::models::index_creator::IndexCreator;

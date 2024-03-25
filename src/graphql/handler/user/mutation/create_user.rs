@@ -2,7 +2,7 @@ use argon2::{
     password_hash::{rand_core::OsRng, PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
     Argon2,
 };
-use async_graphql::{Context, FieldResult, InputObject, Object};
+use async_graphql::{Context, InputObject, Object};
 use uuid::Uuid;
 
 use crate::db::models::user::UserModel;
