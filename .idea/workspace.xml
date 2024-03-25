@@ -7,14 +7,8 @@
     <cargoProject FILE="$PROJECT_DIR$/Cargo.toml" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="Refactor code for streamlined handling of user and token data&#10;&#10;Various parts of the codebase dealing with user and token handling have been refactored for improved optimization and readability. Several unnecessary imports and methods have been removed and changes have been made to how user query handlers and middleware initiations work. Unused portions of the code have been commented out for cleaner functionality.">
+    <list default="true" id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="Guard implementation">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/errors.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/errors.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/guard.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/guard.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,7 +99,7 @@
       <option name="presentableId" value="Default" />
       <updated>1711356616588</updated>
       <workItem from="1711356617904" duration="3166000" />
-      <workItem from="1711366378481" duration="3355000" />
+      <workItem from="1711366378481" duration="4777000" />
     </task>
     <task id="LOCAL-00001" summary="Bee">
       <option name="closed" value="true" />
@@ -139,7 +133,15 @@
       <option name="project" value="LOCAL" />
       <updated>1711366535751</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Guard implementation">
+      <option name="closed" value="true" />
+      <created>1711383497949</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1711383497949</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -150,6 +152,7 @@
     <MESSAGE value="Update several source files related to user and token handling&#10;&#10;The commit involves changes to a set of files mostly revolving around user creation, token suspension, and fetch user info functionalities. Adjustments were made to method signatures and parameters, streamlining the user and token handling process. Unnecessary lines of code and imports were also removed for better code efficiency, and Mongo database interaction codes were updated accordingly. It also includes minor changes to workspace settings and error handling." />
     <MESSAGE value="Refactor code and remove unused imports&#10;&#10;This commit simplifies the codebase by removing unused imports across various files. Notably, unused methods and middleware initiations have been commented out. The refactoring improves readability and optimizes the use of resources. In addition, an authentication data check step was added to the user query handler file." />
     <MESSAGE value="Refactor code for streamlined handling of user and token data&#10;&#10;Various parts of the codebase dealing with user and token handling have been refactored for improved optimization and readability. Several unnecessary imports and methods have been removed and changes have been made to how user query handlers and middleware initiations work. Unused portions of the code have been commented out for cleaner functionality." />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactor code for streamlined handling of user and token data&#10;&#10;Various parts of the codebase dealing with user and token handling have been refactored for improved optimization and readability. Several unnecessary imports and methods have been removed and changes have been made to how user query handlers and middleware initiations work. Unused portions of the code have been commented out for cleaner functionality." />
+    <MESSAGE value="Guard implementation" />
+    <option name="LAST_COMMIT_MESSAGE" value="Guard implementation" />
   </component>
 </project>
