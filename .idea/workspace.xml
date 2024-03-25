@@ -8,12 +8,35 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="Guard implementation">
+      <change afterPath="$PROJECT_DIR$/src/db/handler/token/is_suspended.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/auth_middleware.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/auth_middleware.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/handler/token/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/token/mod.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/handler/user/create.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/create.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/handler/user/get_info.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/get_info.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/models/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/models/user.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/mongo.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/mongo.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/graphql/guard.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/guard.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/mutation/create_user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/mutation/create_user.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Rust File" />
+      </list>
+    </option>
+  </component>
+  <component name="FormatOnSaveOptions">
+    <option name="myAllFileTypesSelected" value="true" />
+    <option name="mySelectedFileTypes">
+      <set />
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -29,28 +52,34 @@
   &quot;associatedIndex&quot;: 2
 }</component>
   <component name="ProjectId" id="2eAoCQUHAYv4ehWGa7Y1AZnk7yb" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Cargo.Build `Run partyblox-backend`.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
-    &quot;org.rust.first.attach.projects.stats&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Cargo.Build `Run partyblox-backend`.executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.rust.reset.selective.auto.import": "true",
+    "git-widget-placeholder": "dev",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
+    "org.rust.first.attach.projects.stats": "true",
+    "settings.editor.selected.configurable": "actions.on.save",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
+  <component name="RsExternalLinterProjectSettings">
+    <option name="runOnTheFly" value="true" />
+  </component>
   <component name="RunManager" selected="Cargo.Run partyblox-backend">
     <configuration name="Run partyblox-backend" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
       <option name="command" value="run --package partyblox-backend --bin partyblox-backend" />
@@ -90,6 +119,9 @@
   <component name="RustProjectSettings">
     <option name="toolchainHomeDirectory" value="$USER_HOME$/.cargo/bin" />
   </component>
+  <component name="RustfmtProjectSettings">
+    <option name="useRustfmt" value="true" />
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -100,6 +132,7 @@
       <updated>1711356616588</updated>
       <workItem from="1711356617904" duration="3166000" />
       <workItem from="1711366378481" duration="4777000" />
+      <workItem from="1711397038253" duration="6285000" />
     </task>
     <task id="LOCAL-00001" summary="Bee">
       <option name="closed" value="true" />

@@ -8,7 +8,7 @@ use crate::db::mongo::MongoDB;
 
 use crate::graphql::handler::user::query::user::User;
 
-pub async fn invoke(ctx: &MongoDB, id: String) -> Result<User, MongoError> {
+pub async fn invoke(ctx: &MongoDB, id: String) -> Result<Option<User>, MongoError> {
     let filter = doc! {
         "_id": ObjectId::parse_str(id).unwrap()
     };
@@ -18,7 +18,10 @@ pub async fn invoke(ctx: &MongoDB, id: String) -> Result<User, MongoError> {
         .find_one(filter, None)
         .await
     {
-        Ok(data) => Ok(data.unwrap().sanitize()),
+        Ok(data) => match data {
+            Some(_) => Ok(data.unwrap().sanitize().into()),
+            None => Ok(None),
+        },
         Err(e) => Err(e),
     }
 }

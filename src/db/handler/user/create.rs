@@ -24,12 +24,24 @@ pub async fn invoke(ctx: &MongoDB, new_user: UserModel) -> Result<User, MongoErr
     {
         Ok(data) => Ok(User {
             _id: data.inserted_id.as_object_id().unwrap().to_hex(),
+            
             email: new_user.email,
             username: new_user.username,
+            
+            robux: new_user.robux,
+            tix: new_user.tix,
+            
+            tier: new_user.tier,
+            
+            email_verified: new_user.email_verified,
+            
+            email_code_enabled: new_user.email_code_enabled,
+            authenticator_app_enabled: new_user.authenticator_app_enabled,
+            
+            created_at: new_user.created_at.to_rfc3339(),
+            
             session: new_user.session,
             password_session: new_user.password_session,
-            tier: new_user.tier,
-            created_at: new_user.created_at.to_rfc3339(),
         }),
         Err(e) => Err(e),
     }

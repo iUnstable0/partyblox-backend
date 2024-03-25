@@ -37,13 +37,27 @@ impl Mutation {
 
         let new_user = UserModel {
             _id: None,
+
             email: input.email,
             username: input.username,
-            password: password_hash,
+
+            robux: 0,
+            tix: 0,
+
+            tier: 0,
+
+            email_verified: false,
+
+            email_code_enabled: false,
+            authenticator_app_enabled: false,
+
+            created_at: chrono::Utc::now(),
+
             session: Uuid::new_v4().to_string(),
             password_session: Uuid::new_v4().to_string(),
-            tier: 0,
-            created_at: chrono::Utc::now(),
+
+            password: password_hash,
+            authenticator_app_secret: None,
         };
 
         let user_info = match db.user_create(new_user).await {

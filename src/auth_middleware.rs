@@ -1,3 +1,31 @@
+//  ________________________________________ 
+// / This middleware performs the following \
+// | tasks:                                 |
+// |                                        |
+// | 1. Checks for the presence of an       |
+// | Authorization header in the request.   |
+// |                                        |
+// | 2. If the header is present, it        |
+// | attempts to decode the token.          |
+// |                                        |
+// | 3. If the token is successfully        |
+// | decoded, it inserts the decoded user   |
+// | data into the request extensions.      |
+// |                                        |
+// | Note: This middleware only checks and  |
+// | decodes the token. It does not         |
+// | guarantee authentication.              |
+// |                                        |
+// | Further verification using a database  |
+// | connection is required to ensure the   |
+// \ token's validity.                      /
+//  ---------------------------------------- 
+//         \   ^__^
+//          \  (oo)\_______
+//             (__)\       )\/\
+//                 ||----w |
+//                 ||     ||
+
 use actix_web::{
     dev::{Service, ServiceRequest, ServiceResponse, Transform},
     http::header,
@@ -11,14 +39,14 @@ pub struct AuthMiddleware;
 
 #[derive(Debug, Clone)]
 pub struct AuthData {
-    pub authenticated: bool,
+    pub authorization: bool,
     pub data: Option<UserToken>,
 }
 
 impl Default for AuthData {
     fn default() -> Self {
         AuthData {
-            authenticated: false,
+            authorization: false,
             data: None,
         }
     }
@@ -79,25 +107,16 @@ where
                 }
             });
 
-        // log::info!("TOKEN IS {:?}", token.clone().unwrap());
-
         let auth_data = match token {
             Some(token) => match decode_token(&token) {
-                Ok(claims) => {
-                    match claims {
-                        Claims::User(user_claims) => {
-                            AuthData {
-                                authenticated: true,
-                                data: Some(user_claims.payload),
-                            }
-                        },
-                        _ => AuthData::default(),
-                    }
-                }
-                // Err(_) => AuthData::default(),
-                Err(_) => {
-                    AuthData::default()
-                }
+                Ok(claims) => match claims {
+                    Claims::User(user_claims) => AuthData {
+                        authorization: true,
+                        data: Some(user_claims.payload),
+                    },
+                    _ => AuthData::default(),
+                },
+                Err(_) => AuthData::default(),
             },
             None => AuthData::default(),
         };

@@ -18,12 +18,24 @@ impl UserModel {
                 ._id
                 .as_ref()
                 .map_or(String::from("None"), |id| id.to_hex()),
+
             email: self.email.clone(),
             username: self.username.clone(),
+
+            robux: self.robux,
+            tix: self.tix,
+
+            tier: self.tier,
+
+            email_verified: self.email_verified,
+
+            email_code_enabled: self.email_code_enabled,
+            authenticator_app_enabled: self.authenticator_app_enabled,
+
+            created_at: self.created_at.to_rfc3339(),
+
             session: self.session.clone(),
             password_session: self.password_session.clone(),
-            tier: self.tier,
-            created_at: self.created_at.to_rfc3339(),
         }
     }
 
@@ -50,13 +62,25 @@ pub struct UserModel {
 
     pub email: String,
     pub username: String,
-    pub password: String,
-    pub session: String,
-    pub password_session: String,
-    pub tier: i8,
+
+    pub robux: u64,
+    pub tix: u64,
+
+    pub tier: u8,
+
+    pub email_verified: bool,
+
+    pub email_code_enabled: bool,
+    pub authenticator_app_enabled: bool,
 
     #[serde(with = "chrono_datetime_as_bson_datetime")]
     pub created_at: DateTime<Utc>,
+
+    pub session: String,
+    pub password_session: String,
+
+    pub password: String,
+    pub authenticator_app_secret: Option<String>,
 }
 
 impl_index_creator!(UserModel);

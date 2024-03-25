@@ -1,5 +1,3 @@
-// extern crate proc_macro;
-
 use std::env;
 
 use actix_cors::Cors;
@@ -10,7 +8,6 @@ use async_graphql::{
     EmptySubscription, Schema,
 };
 use async_graphql_actix_web::{GraphQLRequest, GraphQLResponse};
-// use auth_macro::require_auth;
 
 mod auth_middleware;
 mod db;

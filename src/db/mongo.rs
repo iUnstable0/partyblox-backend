@@ -1,12 +1,10 @@
-//  ________________________________________
-// / Purely for setting up the MongoDB      \
-// | connection and handling CRUD           |
-// | operations                             |
-// |                                        |
-// | Do not add any other logic             |
-// | here such as validation, verification, |
-// \ authentication, etc.                   /
-//  ----------------------------------------
+//  _________________________________________ 
+// / Purely for setting up the MongoDB       \
+// | connection and handling CRUD operations |
+// |                                         |
+// | Do not add any other logic here such as |
+// \ authentication.                         /
+//  ----------------------------------------- 
 //         \   ^__^
 //          \  (oo)\_______
 //             (__)\       )\/\
@@ -15,10 +13,7 @@
 
 use std::env;
 
-use mongodb::{
-    error::Error as MongoError,
-    Client, Collection, Database,
-};
+use mongodb::{error::Error as MongoError, Client, Collection, Database};
 
 use crate::db::models::{
     index_creator::IndexCreator, suspended_token::SuspendedTokenModel, user::UserModel,
@@ -66,13 +61,20 @@ impl MongoDB {
         user::create::invoke(self, new_user).await
     }
 
-    pub async fn user_get_info(&self, id: String) -> Result<User, MongoError> {
+    pub async fn user_get_info(&self, id: String) -> Result<Option<User>, MongoError> {
         user::get_info::invoke(self, id).await
     }
 
     // Token
 
-    pub async fn token_suspend(&self, new_suspended_token: SuspendedTokenModel) -> Result<(), MongoError> {
+    pub async fn token_suspend(
+        &self,
+        new_suspended_token: SuspendedTokenModel,
+    ) -> Result<(), MongoError> {
         token::suspend::invoke(self, new_suspended_token).await
+    }
+
+    pub async fn token_is_suspended(&self, token: String) -> Result<bool, MongoError> {
+        token::is_suspended::invoke(self, token).await
     }
 }
