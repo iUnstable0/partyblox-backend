@@ -16,7 +16,6 @@
 use std::env;
 
 use mongodb::{
-    bson::{doc, oid::ObjectId},
     error::Error as MongoError,
     Client, Collection, Database,
 };
@@ -67,13 +66,13 @@ impl MongoDB {
         user::create::invoke(self, new_user).await
     }
 
-    pub async fn user_get_info(&self, id: &String) -> Result<User, MongoError> {
+    pub async fn user_get_info(&self, id: String) -> Result<User, MongoError> {
         user::get_info::invoke(self, id).await
     }
 
     // Token
 
-    pub async fn token_suspend(&self, token: &String) -> Result<(), MongoError> {
-        token::suspend::invoke(self, token).await
+    pub async fn token_suspend(&self, new_suspended_token: SuspendedTokenModel) -> Result<(), MongoError> {
+        token::suspend::invoke(self, new_suspended_token).await
     }
 }

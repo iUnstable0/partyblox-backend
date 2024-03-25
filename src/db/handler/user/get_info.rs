@@ -8,7 +8,7 @@ use crate::db::mongo::MongoDB;
 
 use crate::graphql::handler::user::query::user::User;
 
-pub async fn invoke(ctx: &MongoDB, id: &String) -> Result<User, MongoError> {
+pub async fn invoke(ctx: &MongoDB, id: String) -> Result<User, MongoError> {
     let filter = doc! {
         "_id": ObjectId::parse_str(id).unwrap()
     };
