@@ -29,10 +29,10 @@ pub fn decode_token(token: &str) -> Result<Claims, JwtError> {
     // .map_err(|e| ServiceError::BadRequest(e.to_string()))
     
     let token_data = decode::<Claims>(token, &decoding_key, &Validation::new(Algorithm::EdDSA));
-    println!("Token data: {:?}", token_data);
+    // println!("Token data: {:?}", token_data);
 
     token_data.map(|data| {
-        println!("Decoded claims: {:?}", data.claims);
+        // println!("Decoded claims: {:?}", data.claims);
         data.claims
     })
 }

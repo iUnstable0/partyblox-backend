@@ -30,10 +30,15 @@ type AppSchema = Schema<Query, Mutation, EmptySubscription>;
 async fn gql(
     schema: Data<AppSchema>,
     req: GraphQLRequest,
-    auth_data: AuthData,
+    http_req: HttpRequest,
+    // auth_data: AuthData,
 ) -> GraphQLResponse {
+    let auth_data = http_req.extensions().get::<AuthData>().cloned().unwrap_or_default();
+
     let mut request = req.into_inner();
-    request = request.data(auth_data);
+    request = request.data(auth_data.clone());
+
+    println!("AUTHENTICATED! AUTH DATA IS {:?}", auth_data.clone());
 
     schema.execute(request).await.into()
     // schema.execute(req.into_inner()).await.into()
@@ -66,16 +71,13 @@ async fn main() -> std::io::Result<()> {
             .app_data(Data::new(schema_data.clone()))
             .wrap(AuthMiddleware)
             // .service(web::resource("/gql").guard(guard::Post()).to(gql))
-            .service(web::resource("/gql").guard(guard::Post()).to(|req: HttpRequest, schema: Data<AppSchema>| async move {
-                let auth_data = req.extensions().get::<AuthData>().cloned().unwrap_or_default();
-                gql(schema, GraphQLRequest(req.into_innter()), auth_data).await
-            }))
+            .service(web::resource("/gql").guard(guard::Post()).to(gql))
             .service(web::resource("/gqli").guard(guard::Get()).to(gqli))
             .service(routes::ping::ping)
             .wrap(Cors::permissive())
         // .wrap(middleware::Logger::default())
     })
-    .bind(("127.0.0.1", port.parse().expect("Can't parse port")))?
-    .run()
-    .await
+        .bind(("127.0.0.1", port.parse().expect("Can't parse port")))?
+        .run()
+        .await
 }

@@ -7,27 +7,8 @@
     <cargoProject FILE="$PROJECT_DIR$/Cargo.toml" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/auth_macro/Cargo.toml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth_macro/src/lib.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/auth_middleware.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/graphql/guard.rs" afterDir="false" />
+    <list default="true" id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="Bee">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/user/create.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/create.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/user/get_info.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/get_info.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/models/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/models/user.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/mongo.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/mongo.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/errors.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/errors.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/mutation/create_user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/mutation/create_user.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/query/get_user_info.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/query/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/query/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/jwt/manager.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/jwt/manager.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/jwt/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/jwt/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/jwt/model.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/jwt/model.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/jwt/token.rs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -117,11 +98,32 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1711356616588</updated>
-      <workItem from="1711356617904" duration="417000" />
+      <workItem from="1711356617904" duration="1040000" />
     </task>
+    <task id="LOCAL-00001" summary="Bee">
+      <option name="closed" value="true" />
+      <created>1711357112163</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1711357112163</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Bee">
+      <option name="closed" value="true" />
+      <created>1711357168988</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1711357168988</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Bee" />
+    <option name="LAST_COMMIT_MESSAGE" value="Bee" />
   </component>
 </project>
