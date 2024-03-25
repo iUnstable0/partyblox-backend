@@ -13,7 +13,7 @@ use crate::errors::{extract_mongo_error, ServiceError, ServiceResult};
 use crate::graphql::mutation::Mutation;
 use crate::graphql::shared_schema::Token;
 
-use crate::jwt::{manager::create_token, model::Payloads, token::UserToken};
+use crate::jwt::{manager::create_token, model::Payloads, model::UserToken};
 
 #[derive(InputObject)]
 pub struct Register {
@@ -62,7 +62,6 @@ impl Mutation {
                 session: user_info.session,
                 password_session: user_info.password_session,
             }),
-            "account".to_string(),
             3 * 24,
         )
         .map(|token| Token { bearer: token })

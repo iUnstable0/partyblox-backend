@@ -6,7 +6,7 @@ use mongodb::{
 use crate::db::models::user::UserModel;
 use crate::db::mongo::MongoDB;
 
-use crate::graphql::handler::user::query::get_user_info::User;
+use crate::graphql::handler::user::query::user::User;
 
 pub async fn invoke(ctx: &MongoDB, id: &String) -> Result<User, MongoError> {
     let filter = doc! {

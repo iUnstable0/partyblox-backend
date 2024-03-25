@@ -3,9 +3,12 @@ use std::convert::From;
 // use actix_web::body::BoxBody;
 use actix_web::{error::ResponseError, HttpResponse};
 use async_graphql::{Error as GraphQLError, ErrorExtensions};
-use mongodb::error as MongoDBError;
 use serde::Serialize;
 use thiserror::Error;
+
+use argon2::password_hash::Error as Argon2HashError;
+use jsonwebtoken::errors::Error as JWTError;
+use mongodb::error as MongoDBError;
 
 #[derive(Debug, Clone, Error, Serialize)]
 pub enum ServiceError {
@@ -62,8 +65,8 @@ impl ResponseError for ServiceError {
     }
 }
 
-impl From<argon2::password_hash::Error> for ServiceError {
-    fn from(_err: argon2::password_hash::Error) -> Self {
+impl From<Argon2HashError> for ServiceError {
+    fn from(_err: Argon2HashError) -> Self {
         ServiceError::InternalServerError
     }
 }
@@ -82,6 +85,12 @@ impl From<MongoDBError::Error> for ServiceError {
         //     // Match other error kinds if needed or use default branch to fallback to InternalServerError for all other kinds
         //     _ => ServiceError::InternalServerError,
         // }
+    }
+}
+
+impl From<JWTError> for ServiceError {
+    fn from(_err: JWTError) -> Self {
+        ServiceError::InternalServerError
     }
 }
 

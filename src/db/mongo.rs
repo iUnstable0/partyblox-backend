@@ -25,11 +25,9 @@ use crate::db::models::{
     index_creator::IndexCreator, suspended_token::SuspendedTokenModel, user::UserModel,
 };
 
-use crate::graphql::handler::user::query::get_user_info::User;
+use crate::graphql::handler::user::query::user::User;
 
-use crate::db::handler::{
-    user, token
-};
+use crate::db::handler::{token, user};
 
 pub struct MongoDB {
     db: Database,
@@ -74,7 +72,7 @@ impl MongoDB {
     }
 
     // Token
-    
+
     pub async fn token_suspend(&self, token: &String) -> Result<(), MongoError> {
         token::suspend::invoke(self, token).await
     }

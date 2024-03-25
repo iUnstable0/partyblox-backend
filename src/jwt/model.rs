@@ -1,38 +1,44 @@
 use serde::{Deserialize, Serialize};
 
-use crate::jwt::token::{EmailVerificationToken, UserToken};
-
-// #[derive(Debug, Serialize, Deserialize, Clone)]
-// pub struct DecodedToken {
-//     pub base: BaseClaims,
-//     pub payload: Payloads,
-// }
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct UserToken {
+    pub _id: String,
+    pub session: String,
+    pub password_session: String,
+}
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct BaseClaims {
-    // Issuer
-    pub iss: String,
-    // Subject
-    pub sub: String,
-    // Issued at
-    pub iat: i64,
-    // Expiry
-    pub exp: i64,
+pub struct EmailVerificationToken {
+    pub email: String,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct UserClaims {
-    pub base: BaseClaims,
+    // Issuer
+    pub iss: String,
+    // Issued at
+    pub iat: i64,
+    // Expiry
+    pub exp: i64,
+
     pub payload: UserToken,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct EmailVerificationClaims {
-    pub base: BaseClaims,
+    // Issuer
+    pub iss: String,
+    // Issued at
+    pub iat: i64,
+    // Expiry
+    pub exp: i64,
+
     pub payload: EmailVerificationToken,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
+// #[serde(untagged)]
+#[serde(tag = "sub")]
 pub enum Claims {
     User(UserClaims),
     EmailVerification(EmailVerificationClaims),
@@ -45,23 +51,29 @@ pub enum Payloads {
 }
 
 impl Claims {
-    pub(crate) fn new(payload: Payloads, sub: String, auth_duration_in_hour: u16) -> Self {
+    pub(crate) fn new(payload: Payloads, auth_duration_in_hour: u16) -> Self {
         let iat = chrono::Utc::now();
 
-        let base = BaseClaims {
-            iss: "partyblox".to_string(),
-            sub,
-            iat: iat.timestamp(),
-            exp: iat
-                .checked_add_signed(chrono::Duration::hours(auth_duration_in_hour as i64))
-                .unwrap()
-                .timestamp(),
-        };
+        let iss = "partyblox".to_string();
+        let exp = iat
+            .checked_add_signed(chrono::Duration::hours(auth_duration_in_hour as i64))
+            .unwrap()
+            .timestamp();
 
         match payload {
-            Payloads::User(payload) => Claims::User(UserClaims { base, payload }),
+            Payloads::User(payload) => Claims::User(UserClaims {
+                iat: iat.timestamp(),
+                exp,
+                iss,
+                payload,
+            }),
             Payloads::EmailVerification(payload) => {
-                Claims::EmailVerification(EmailVerificationClaims { base, payload })
+                Claims::EmailVerification(EmailVerificationClaims {
+                    iat: iat.timestamp(),
+                    exp,
+                    iss,
+                    payload,
+                })
             }
         }
     }

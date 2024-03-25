@@ -1,9 +1,9 @@
 use async_graphql::{Context, FieldResult, InputObject, Object, SimpleObject};
 
+// use auth_macro::require_auth;
+
 use crate::db::mongo::MongoDB;
-
 use crate::errors::ServiceResult;
-
 use crate::graphql::query::Query;
 
 #[derive(SimpleObject)]
@@ -24,6 +24,7 @@ pub struct FetchUserInfo {
 
 #[Object]
 impl Query {
+    // #[graphql(guard = "check_auth")]
     pub async fn user(&self, ctx: &Context<'_>, input: FetchUserInfo) -> ServiceResult<User> {
         let db = &ctx.data_unchecked::<MongoDB>();
 

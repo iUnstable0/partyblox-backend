@@ -1,1 +1,1 @@
-pub mod get_user_info;
+pub mod user;

@@ -9,7 +9,7 @@ use mongodb::{
 
 use crate::db::models::index_creator::IndexCreator;
 
-use crate::graphql::handler::user::query::get_user_info::User;
+use crate::graphql::handler::user::query::user::User;
 
 impl UserModel {
     pub fn sanitize(&self) -> User {
