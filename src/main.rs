@@ -3,11 +3,7 @@
 use std::env;
 
 use actix_cors::Cors;
-use actix_web::{
-    get, guard, middleware, route,
-    web::{self, Data},
-    App, HttpRequest, HttpResponse, HttpServer, Responder,
-};
+use actix_web::{get, guard, middleware, route, web::{self, Data}, App, HttpRequest, HttpResponse, HttpServer, Responder, HttpMessage};
 
 use async_graphql::{
     http::{playground_source, GraphQLPlaygroundConfig},
@@ -73,7 +69,7 @@ async fn main() -> std::io::Result<()> {
             .service(web::resource("/gql").guard(guard::Post()).to(|req: HttpRequest, schema: Data<AppSchema>| async move {
                 let auth_data = req.extensions().get::<AuthData>().cloned().unwrap_or_default();
                 gql(schema, GraphQLRequest(req.into_innter()), auth_data).await
-            }
+            }))
             .service(web::resource("/gqli").guard(guard::Get()).to(gqli))
             .service(routes::ping::ping)
             .wrap(Cors::permissive())
