@@ -7,19 +7,7 @@
     <cargoProject FILE="$PROJECT_DIR$/Cargo.toml" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="Guard implementation">
-      <change afterPath="$PROJECT_DIR$/src/db/handler/token/is_suspended.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/auth_middleware.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/auth_middleware.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/token/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/token/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/user/create.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/create.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/user/get_info.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/get_info.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/models/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/models/user.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/mongo.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/mongo.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/guard.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/guard.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/mutation/create_user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/mutation/create_user.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" afterDir="false" />
-    </list>
+    <list default="true" id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="UserModel updates + Bug fixes + Comments" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -59,24 +47,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Cargo.Build `Run partyblox-backend`.executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.rust.reset.selective.auto.import": "true",
-    "git-widget-placeholder": "dev",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
-    "org.rust.first.attach.projects.stats": "true",
-    "settings.editor.selected.configurable": "actions.on.save",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Cargo.Build `Run partyblox-backend`.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
+    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
+    &quot;org.rust.first.attach.projects.stats&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;actions.on.save&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RsExternalLinterProjectSettings">
     <option name="runOnTheFly" value="true" />
   </component>
@@ -132,7 +121,8 @@
       <updated>1711356616588</updated>
       <workItem from="1711356617904" duration="3166000" />
       <workItem from="1711366378481" duration="4777000" />
-      <workItem from="1711397038253" duration="6285000" />
+      <workItem from="1711397038253" duration="8456000" />
+      <workItem from="1711429329951" duration="139000" />
     </task>
     <task id="LOCAL-00001" summary="Bee">
       <option name="closed" value="true" />
@@ -174,11 +164,58 @@
       <option name="project" value="LOCAL" />
       <updated>1711383497949</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="UserModel updates + Bug fixes + Comments">
+      <option name="closed" value="true" />
+      <created>1711404677223</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1711404677223</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="OPEN_GENERIC_TABS">
+      <map>
+        <entry key="305daf2e-79b8-435c-ab72-70c10ec73f5f" value="TOOL_WINDOW" />
+        <entry key="f7edfae1-d5d6-406c-b037-88bc11357d87" value="TOOL_WINDOW" />
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="305daf2e-79b8-435c-ab72-70c10ec73f5f">
+          <value>
+            <State>
+              <option name="CUSTOM_BOOLEAN_PROPERTIES">
+                <map>
+                  <entry key="Show.Git.Branches" value="true" />
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+        <entry key="f7edfae1-d5d6-406c-b037-88bc11357d87">
+          <value>
+            <State>
+              <option name="CUSTOM_BOOLEAN_PROPERTIES">
+                <map>
+                  <entry key="Show.Git.Branches" value="true" />
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Bee" />
@@ -186,6 +223,7 @@
     <MESSAGE value="Refactor code and remove unused imports&#10;&#10;This commit simplifies the codebase by removing unused imports across various files. Notably, unused methods and middleware initiations have been commented out. The refactoring improves readability and optimizes the use of resources. In addition, an authentication data check step was added to the user query handler file." />
     <MESSAGE value="Refactor code for streamlined handling of user and token data&#10;&#10;Various parts of the codebase dealing with user and token handling have been refactored for improved optimization and readability. Several unnecessary imports and methods have been removed and changes have been made to how user query handlers and middleware initiations work. Unused portions of the code have been commented out for cleaner functionality." />
     <MESSAGE value="Guard implementation" />
-    <option name="LAST_COMMIT_MESSAGE" value="Guard implementation" />
+    <MESSAGE value="UserModel updates + Bug fixes + Comments" />
+    <option name="LAST_COMMIT_MESSAGE" value="UserModel updates + Bug fixes + Comments" />
   </component>
 </project>
