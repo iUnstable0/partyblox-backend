@@ -6,14 +6,14 @@ use mongodb::{
 use crate::db::models::user::UserModel;
 use crate::db::mongo::MongoDB;
 
-use crate::graphql::handler::user::query::user::User;
+use crate::graphql::handler::user::schema::User;
 
-pub async fn invoke(ctx: &MongoDB, id: String) -> Result<Option<User>, MongoError> {
+pub async fn invoke(ctx: &MongoDB, id: &String) -> Result<Option<User>, MongoError> {
     let filter = doc! {
         "_id": ObjectId::parse_str(id).unwrap()
     };
 
-    match MongoDB::collection::<UserModel>(ctx, "users")
+    match MongoDB::collection::<UserModel>(&ctx, "users")
         .await
         .find_one(filter, None)
         .await

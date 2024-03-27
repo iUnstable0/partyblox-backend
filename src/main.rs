@@ -1,7 +1,11 @@
 use std::env;
 
 use actix_cors::Cors;
-use actix_web::{guard, web::{self, Data}, App, HttpRequest, HttpResponse, HttpServer, HttpMessage};
+use actix_web::{
+    guard,
+    web::{self, Data},
+    App, HttpMessage, HttpRequest, HttpResponse, HttpServer,
+};
 
 use async_graphql::{
     http::{playground_source, GraphQLPlaygroundConfig},
@@ -14,6 +18,7 @@ mod db;
 mod errors;
 mod graphql;
 mod jwt;
+mod regex;
 mod routes;
 
 use auth_middleware::{AuthData, AuthMiddleware};
@@ -28,16 +33,16 @@ async fn gql(
     http_req: HttpRequest,
     // auth_data: AuthData,
 ) -> GraphQLResponse {
-    let auth_data = http_req.extensions().get::<AuthData>().cloned().unwrap_or_default();
+    let auth_data = http_req
+        .extensions()
+        .get::<AuthData>()
+        .cloned()
+        .unwrap_or_default();
 
-    // println!("AUTHENTICATED! AUTH DATA IS {:?}", auth_data.clone());
-
-    let mut request = req.into_inner();
-    request = request.data(auth_data);
-
-
-    schema.execute(request).await.into()
-    // schema.execute(req.into_inner()).await.into()
+    schema
+        .execute(req.into_inner().data(auth_data))
+        .await
+        .into()
 }
 
 async fn gqli() -> HttpResponse {
@@ -52,12 +57,32 @@ async fn main() -> std::io::Result<()> {
 
     env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
 
+    let sentry_dsn = env::var("SENTRY_DSN").unwrap_or_else(|_| "".to_string());
+
+    let sentry_traces_sample_rate =
+        if env::var("ENVIRONMENT").expect("ENVIRONMENT not set") == "DEVELOPMENT" {
+            1.0
+        } else {
+            0.2
+        };
+
+    let _guard = sentry::init((
+        sentry_dsn,
+        sentry::ClientOptions {
+            release: sentry::release_name!(),
+            traces_sample_rate: sentry_traces_sample_rate,
+            ..Default::default()
+        },
+    ));
+
+    // panic!("Everything is on fire!");
+
     let db = MongoDB::init().await;
     let schema_data = Schema::build(Query, Mutation, EmptySubscription)
         .data(db)
         .finish();
 
-    let port = env::var("PORT").unwrap_or_else(|_| "3000".to_string());
+    let port = env::var("PORT").expect("PORT not set");
 
     log::info!("Starting server at http://127.0.0.1:{}", port);
     log::info!("Playground running at http://127.0.0.1:{}/gqli", port);
@@ -65,6 +90,7 @@ async fn main() -> std::io::Result<()> {
     HttpServer::new(move || {
         App::new()
             .app_data(Data::new(schema_data.clone()))
+            .wrap(sentry_actix::Sentry::new())
             .wrap(AuthMiddleware)
             // .service(web::resource("/gql").guard(guard::Post()).to(gql))
             .service(web::resource("/gql").guard(guard::Post()).to(gql))
@@ -73,7 +99,7 @@ async fn main() -> std::io::Result<()> {
             .wrap(Cors::permissive())
         // .wrap(middleware::Logger::default())
     })
-        .bind(("127.0.0.1", port.parse().expect("Can't parse port")))?
-        .run()
-        .await
+    .bind(("127.0.0.1", port.parse().expect("Can't parse port")))?
+    .run()
+    .await
 }

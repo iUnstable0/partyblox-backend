@@ -24,10 +24,16 @@ jsonwebtoken = "9.3.0"
 thiserror = "1.0.58"
 actix-identity = "0.7.1"
 async-trait = "0.1.78"
-validator = "0.17.0"
+once_cell = "1.19.0"
+regex = "1.10.4"
+redis = "0.25.2"
 
 #auth_macro = { path = "./auth_macro" }
 
 tokio = { version = "1.36.0", features = ["rt", "rt-multi-thread"] }
 mongodb = { version = "2.8.2", default-features = false, features = ["async-std-runtime", "bson-chrono-0_4"] }
 uuid = { version = "1.8.0", features = ["v4"] }
+validator = { version = "0.16", features = ["derive"] }
+
+sentry = { version = "0.32.2", features = ["tracing"] }
+sentry-actix = "0.32.2"

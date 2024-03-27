@@ -45,13 +45,13 @@ impl Guard for RequireAuth {
             None => return Err(ServiceError::Unauthorized.into()),
         };
 
-        let suspended = db.token_is_suspended(claims._id.clone()).await?;
+        let suspended = db.token_is_suspended(&claims._id).await?;
 
         if suspended {
             return Err(ServiceError::Unauthorized.into());
         }
 
-        match db.user_get_info(claims._id.clone()).await {
+        match db.user_get_info(&claims._id).await {
             Ok(Some(user_info)) => {
                 if claims.session == user_info.session
                     && claims.password_session == user_info.password_session

@@ -7,7 +7,15 @@ use mongodb::{
     IndexModel,
 };
 
-use crate::db::models::index_creator::IndexCreator;
+use super::index_creator::IndexCreator;
+
+pub struct PrivateCreateInviteKey {
+    pub key: String,
+
+    pub created_at: DateTime<Utc>,
+
+    pub created_by: String,
+}
 
 impl InviteKeyModel {
     pub fn get_indexes() -> Vec<IndexModel> {

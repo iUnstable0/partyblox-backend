@@ -1,10 +1,10 @@
-//  _________________________________________ 
+//  _________________________________________
 // / Purely for setting up the MongoDB       \
 // | connection and handling CRUD operations |
 // |                                         |
 // | Do not add any other logic here such as |
 // \ authentication.                         /
-//  ----------------------------------------- 
+//  -----------------------------------------
 //         \   ^__^
 //          \  (oo)\_______
 //             (__)\       )\/\
@@ -16,13 +16,15 @@ use std::env;
 use mongodb::{error::Error as MongoError, Client, Collection, Database};
 
 use crate::db::models::{
-    index_creator::IndexCreator, suspended_token::SuspendedTokenModel, user::UserModel,
+    index_creator::IndexCreator, suspended_token::SuspendedTokenModel, user::PrivateCreateUser,
 };
 
-use crate::graphql::handler::user::query::user::User;
+use crate::graphql::handler::user::schema::User;
 
 use crate::db::handler::{token, user};
+use crate::errors::ServiceResult;
 
+#[derive(Debug)]
 pub struct MongoDB {
     db: Database,
 }
@@ -40,7 +42,10 @@ impl MongoDB {
             .await
             .expect("Error connecting to MongoDB");
 
-        let db = client.database("partyblox");
+        let db = client.database(
+            &env::var("MONGODB_DATABASE")
+                .expect("MONGODB_DATABASE not set"),
+        );
 
         MongoDB { db }
     }
@@ -56,12 +61,12 @@ impl MongoDB {
     }
 
     // User
-
-    pub async fn user_create(&self, new_user: UserModel) -> Result<User, MongoError> {
-        user::create::invoke(self, new_user).await
+    
+    pub async fn user_create(&self, input: PrivateCreateUser) -> Result<User, String> {
+        user::create::invoke(self, input).await
     }
 
-    pub async fn user_get_info(&self, id: String) -> Result<Option<User>, MongoError> {
+    pub async fn user_get_info(&self, id: &String) -> Result<Option<User>, MongoError> {
         user::get_info::invoke(self, id).await
     }
 
@@ -74,7 +79,7 @@ impl MongoDB {
         token::suspend::invoke(self, new_suspended_token).await
     }
 
-    pub async fn token_is_suspended(&self, token: String) -> Result<bool, MongoError> {
+    pub async fn token_is_suspended(&self, token: &String) -> Result<bool, MongoError> {
         token::is_suspended::invoke(self, token).await
     }
 }

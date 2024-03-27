@@ -6,7 +6,7 @@ use mongodb::{
     IndexModel,
 };
 
-use crate::db::models::index_creator::IndexCreator;
+use super::index_creator::IndexCreator;
 
 impl SuspendedTokenModel {
     pub fn get_indexes() -> Vec<IndexModel> {
