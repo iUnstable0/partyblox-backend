@@ -1,6 +1,4 @@
 use async_graphql::{Context, Object};
-use redis::transaction;
-use validator::{Validate, ValidationErrorsKind};
 
 use super::super::schema::PublicCreateUser;
 
@@ -23,9 +21,6 @@ impl Mutation {
     ) -> ServiceResult<Token> {
         let db = &ctx.data_unchecked::<MongoDB>();
 
-        let tx_ctx = sentry::TransactionContext::new("Perform Register", "perform_register");
-        let transaction = sentry::start_transaction(tx_ctx);
-
         let new_user = PrivateCreateUser {
             email: input.email,
             username: input.username,
@@ -43,44 +38,28 @@ impl Mutation {
 
             password: input.password,
         };
-
-        let user_create_span =
-            transaction.start_child("user_create", "Insert the user into the database");
-
+        
         let user_info = match db.user_create(new_user).await {
             Ok(user) => user,
             Err(e) => {
-                user_create_span.finish();
-                transaction.finish();
-
                 return if e.starts_with("BadRequest") {
                     Err(ServiceError::BadRequest(e))
                 } else {
                     Err(ServiceError::InternalServerError)
-                };
+                }
             }
         };
 
-        user_create_span.finish();
-
-        let create_token_span =
-            transaction.start_child("create_token", "Create a token for the user");
-
-        let created_token = create_token(
+        match create_token(
             Payloads::User(UserToken {
                 _id: user_info._id,
                 session: user_info.session,
                 password_session: user_info.password_session,
             }),
             3 * 24,
-        );
-
-        create_token_span.finish();
-        transaction.finish();
-
-        return match created_token {
+        ) {
             Ok(token) => Ok(Token { bearer: token }),
             Err(e) => Err(e.into()),
-        };
+        }
     }
 }

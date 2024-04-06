@@ -8,39 +8,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="UserModel updates + Bug fixes + Comments">
-      <change afterPath="$PROJECT_DIR$/src/db/handler/invite_key/create.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/db/handler/invite_key/mod.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/db/handler/user/check_email.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/db/handler/user/check_username.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/graphql/handler/invite_key/mod.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/graphql/handler/invite_key/mutation/create_key.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/graphql/handler/invite_key/mutation/mod.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/graphql/handler/user/mutation/register.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/graphql/handler/user/schema.rs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/regex.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/discord.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/discord.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/token/is_suspended.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/token/is_suspended.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/token/suspend.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/token/suspend.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/user/create.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/create.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/user/get_info.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/get_info.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/handler/user/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/models/invite_key.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/models/invite_key.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/models/suspended_token.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/models/suspended_token.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/models/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/models/user.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/db/mongo.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/mongo.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/errors.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/errors.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/guard.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/guard.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/mutation/create_user.rs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/mutation/mod.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/mutation/mod.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/jwt/manager.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/jwt/manager.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/jwt/model.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/jwt/model.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/mutation/register.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/mutation/register.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -64,14 +34,14 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="KubernetesApiProvider"><![CDATA[{
-  "contexts": [
+  <component name="KubernetesApiProvider">{
+  &quot;contexts&quot;: [
     {
-      "name": "docker-desktop"
+      &quot;name&quot;: &quot;docker-desktop&quot;
     }
   ],
-  "isMigrated": true
-}]]></component>
+  &quot;isMigrated&quot;: true
+}</component>
   <component name="KubernetesSettings">
     <option name="contextName" value="docker-desktop" />
   </component>
@@ -96,33 +66,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Cargo.Build `Run partyblox-backend`.executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.rust.reset.selective.auto.import": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "dev",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/iunstable0/Work/GitHub/partyblox-backend",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
-    "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
-    "org.rust.first.attach.projects.stats": "true",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Cargo.Build `Run partyblox-backend`.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/iunstable0/Work/GitHub/partyblox-backend&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
+    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
+    &quot;org.rust.first.attach.projects.stats&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "mongo"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mongo&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RsExternalLinterProjectSettings">
     <option name="runOnTheFly" value="true" />
   </component>
@@ -184,6 +154,9 @@
       <workItem from="1711465717146" duration="9000" />
       <workItem from="1711465732997" duration="20000" />
       <workItem from="1711465777018" duration="33230000" />
+      <workItem from="1711565936796" duration="5528000" />
+      <workItem from="1711812081113" duration="48000" />
+      <workItem from="1711812138041" duration="42000" />
     </task>
     <task id="LOCAL-00001" summary="Bee">
       <option name="closed" value="true" />
