@@ -10,7 +10,10 @@ use crate::errors::{extract_mongo_error, ServiceError, ServiceResult};
 use crate::graphql::mutation::Mutation;
 use crate::graphql::shared_schema::Token;
 
-use crate::jwt::{manager::create_token, model::Payloads, model::UserToken};
+use crate::jwt::{
+    manager::create_token,
+    model::{Payloads, RefreshKeyToken, UserToken},
+};
 
 #[Object]
 impl Mutation {
@@ -25,8 +28,7 @@ impl Mutation {
             email: input.email,
             username: input.username,
 
-            robux: 0,
-            tix: 0,
+            partybux: 0,
 
             tier: 0,
 
@@ -38,7 +40,7 @@ impl Mutation {
 
             password: input.password,
         };
-        
+
         let user_info = match db.user_create(new_user).await {
             Ok(user) => user,
             Err(e) => {
@@ -50,16 +52,31 @@ impl Mutation {
             }
         };
 
-        match create_token(
+        let user_token = create_token(
             Payloads::User(UserToken {
                 _id: user_info._id,
                 session: user_info.session,
                 password_session: user_info.password_session,
             }),
             3 * 24,
-        ) {
+        )
+        .unwrap_or_else(|e| e.into());
+
+        match create_token(Payloads::RefreshKey(RefreshKeyToken {}), 14 * 24) {
             Ok(token) => Ok(Token { bearer: token }),
             Err(e) => Err(e.into()),
         }
+
+        // match create_token(
+        //     Payloads::User(UserToken {
+        //         _id: user_info._id,
+        //         session: user_info.session,
+        //         password_session: user_info.password_session,
+        //     }),
+        //     3 * 24,
+        // ) {
+        //     Ok(token) => Ok(Token { bearer: token }),
+        //     Err(e) => Err(e.into()),
+        // }
     }
 }

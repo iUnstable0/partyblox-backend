@@ -56,8 +56,7 @@ pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, Str
         email: input.email,
         username: input.username,
 
-        robux: input.robux,
-        tix: input.tix,
+        partybux: input.partybux,
 
         tier: input.tier,
 
@@ -88,8 +87,7 @@ pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, Str
             email: new_user.email,
             username: new_user.username,
 
-            robux: new_user.robux,
-            tix: new_user.tix,
+            partybux: new_user.partybux,
 
             tier: new_user.tier,
 

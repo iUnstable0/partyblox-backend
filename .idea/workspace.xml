@@ -7,130 +7,82 @@
     <cargoProject FILE="$PROJECT_DIR$/Cargo.toml" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="UserModel updates + Bug fixes + Comments">
+    <list default="true" id="0ff38fc5-dda6-47b4-9f82-8c86ec8f60ec" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/discord.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/discord.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/handler/user/create.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/user/create.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/models/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/models/user.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/mutation/register.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/mutation/register.rs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/schema.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/schema.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/graphql/shared_schema.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/shared_schema.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/jwt/model.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/jwt/model.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Rust File" />
-      </list>
-    </option>
-  </component>
   <component name="FormatOnSaveOptions">
-    <option name="myAllFileTypesSelected" value="true" />
-    <option name="mySelectedFileTypes">
-      <set />
-    </option>
+    <option name="myRunOnSave" value="true" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="KubernetesApiProvider">{
-  &quot;contexts&quot;: [
-    {
-      &quot;name&quot;: &quot;docker-desktop&quot;
-    }
-  ],
-  &quot;isMigrated&quot;: true
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;iUnstable0&quot;
+  }
 }</component>
-  <component name="KubernetesSettings">
-    <option name="contextName" value="docker-desktop" />
-  </component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/iUnstable0/partyblox-backend.git&quot;,
+    &quot;accountId&quot;: &quot;86aea19a-f10d-4c63-8ea8-6cc48a9da374&quot;
+  }
+}</component>
   <component name="MacroExpansionManager">
-    <option name="directoryName" value="zzw1wrd8" />
+    <option name="directoryName" value="4gj94qh0" />
   </component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProjectCodeStyleSettingsMigration">
-    <option name="version" value="2" />
-  </component>
   <component name="ProjectColorInfo">{
-  &quot;customColor&quot;: &quot;&quot;,
-  &quot;associatedIndex&quot;: 2
+  &quot;associatedIndex&quot;: 3
 }</component>
-  <component name="ProjectId" id="2eAoCQUHAYv4ehWGa7Y1AZnk7yb" />
-  <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="2" id="Add" />
-  </component>
+  <component name="ProjectId" id="2fXGe07lnoqtINVNB9i22dKOOsG" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Cargo.Build `Run partyblox-backend`.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
-    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/iunstable0/Work/GitHub/partyblox-backend&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
-    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
-    &quot;org.rust.first.attach.projects.stats&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.rust.reset.selective.auto.import": "true",
+    "git-widget-placeholder": "dev",
+    "last_opened_file_path": "/Users/iunstable0/Work/GitHub/partyblox-backend",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.stylelint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.stylelint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
+    "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
+    "org.rust.first.attach.projects": "true",
+    "settings.editor.selected.configurable": "actions.on.save",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mongo&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mongo"
     ]
   }
-}</component>
+}]]></component>
   <component name="RsExternalLinterProjectSettings">
     <option name="runOnTheFly" value="true" />
-  </component>
-  <component name="RunManager" selected="Cargo.Run partyblox-backend">
-    <configuration name="Run partyblox-backend" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
-      <option name="command" value="run --package partyblox-backend --bin partyblox-backend" />
-      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
-      <envs />
-      <option name="emulateTerminal" value="true" />
-      <option name="channel" value="DEFAULT" />
-      <option name="requiredFeatures" value="true" />
-      <option name="allFeatures" value="false" />
-      <option name="withSudo" value="false" />
-      <option name="buildTarget" value="REMOTE" />
-      <option name="backtrace" value="SHORT" />
-      <option name="isRedirectInput" value="false" />
-      <option name="redirectInputPath" value="" />
-      <method v="2">
-        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="Test partyblox-backend" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
-      <option name="command" value="test --workspace" />
-      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
-      <envs />
-      <option name="emulateTerminal" value="true" />
-      <option name="channel" value="DEFAULT" />
-      <option name="requiredFeatures" value="true" />
-      <option name="allFeatures" value="false" />
-      <option name="withSudo" value="false" />
-      <option name="buildTarget" value="REMOTE" />
-      <option name="backtrace" value="SHORT" />
-      <option name="isRedirectInput" value="false" />
-      <option name="redirectInputPath" value="" />
-      <method v="2">
-        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
-      </method>
-    </configuration>
   </component>
   <component name="RustProjectSettings">
     <option name="toolchainHomeDirectory" value="$USER_HOME$/.cargo/bin" />
@@ -141,123 +93,36 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="8b402c9d-9883-4136-a758-3272f6314de8" name="Changes" comment="" />
-      <created>1711356616588</created>
+      <changelist id="0ff38fc5-dda6-47b4-9f82-8c86ec8f60ec" name="Changes" comment="" />
+      <created>1713940101744</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1711356616588</updated>
-      <workItem from="1711356617904" duration="3166000" />
-      <workItem from="1711366378481" duration="4777000" />
-      <workItem from="1711397038253" duration="8456000" />
-      <workItem from="1711429329951" duration="139000" />
-      <workItem from="1711434606030" duration="227000" />
-      <workItem from="1711465717146" duration="9000" />
-      <workItem from="1711465732997" duration="20000" />
-      <workItem from="1711465777018" duration="33230000" />
-      <workItem from="1711565936796" duration="5528000" />
-      <workItem from="1711812081113" duration="48000" />
-      <workItem from="1711812138041" duration="42000" />
+      <updated>1713940101744</updated>
+      <workItem from="1713940102959" duration="93000" />
+      <workItem from="1713940239393" duration="135000" />
+      <workItem from="1713950948456" duration="42000" />
+      <workItem from="1713950995699" duration="570000" />
+      <workItem from="1713951570629" duration="3567000" />
+      <workItem from="1715151365400" duration="83000" />
+      <workItem from="1715151460932" duration="721000" />
+      <workItem from="1716221305048" duration="38000" />
+      <workItem from="1716221354255" duration="116000" />
+      <workItem from="1716221485959" duration="54000" />
+      <workItem from="1716221668950" duration="700000" />
+      <workItem from="1716222417118" duration="923000" />
+      <workItem from="1719237615078" duration="85000" />
+      <workItem from="1719237711504" duration="62000" />
+      <workItem from="1719240677033" duration="635000" />
+      <workItem from="1722110905262" duration="28000" />
+      <workItem from="1722111010304" duration="49000" />
+      <workItem from="1722111066934" duration="4160000" />
+      <workItem from="1722296882405" duration="636000" />
+      <workItem from="1722333037359" duration="2764000" />
+      <workItem from="1722338527279" duration="3736000" />
     </task>
-    <task id="LOCAL-00001" summary="Bee">
-      <option name="closed" value="true" />
-      <created>1711357112163</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1711357112163</updated>
-    </task>
-    <task id="LOCAL-00002" summary="Bee">
-      <option name="closed" value="true" />
-      <created>1711357168988</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1711357168988</updated>
-    </task>
-    <task id="LOCAL-00003" summary="Refactor code and remove unused imports&#10;&#10;This commit simplifies the codebase by removing unused imports across various files. Notably, unused methods and middleware initiations have been commented out. The refactoring improves readability and optimizes the use of resources. In addition, an authentication data check step was added to the user query handler file.">
-      <option name="closed" value="true" />
-      <created>1711366520560</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1711366520560</updated>
-    </task>
-    <task id="LOCAL-00004" summary="Refactor code for streamlined handling of user and token data&#10;&#10;Various parts of the codebase dealing with user and token handling have been refactored for improved optimization and readability. Several unnecessary imports and methods have been removed and changes have been made to how user query handlers and middleware initiations work. Unused portions of the code have been commented out for cleaner functionality.">
-      <option name="closed" value="true" />
-      <created>1711366535751</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1711366535751</updated>
-    </task>
-    <task id="LOCAL-00005" summary="Guard implementation">
-      <option name="closed" value="true" />
-      <created>1711383497949</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1711383497949</updated>
-    </task>
-    <task id="LOCAL-00006" summary="UserModel updates + Bug fixes + Comments">
-      <option name="closed" value="true" />
-      <created>1711404677223</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1711404677223</updated>
-    </task>
-    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="OPEN_GENERIC_TABS">
-      <map>
-        <entry key="305daf2e-79b8-435c-ab72-70c10ec73f5f" value="TOOL_WINDOW" />
-        <entry key="f7edfae1-d5d6-406c-b037-88bc11357d87" value="TOOL_WINDOW" />
-      </map>
-    </option>
-    <option name="TAB_STATES">
-      <map>
-        <entry key="305daf2e-79b8-435c-ab72-70c10ec73f5f">
-          <value>
-            <State>
-              <option name="CUSTOM_BOOLEAN_PROPERTIES">
-                <map>
-                  <entry key="Show.Git.Branches" value="true" />
-                </map>
-              </option>
-            </State>
-          </value>
-        </entry>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-        <entry key="f7edfae1-d5d6-406c-b037-88bc11357d87">
-          <value>
-            <State>
-              <option name="CUSTOM_BOOLEAN_PROPERTIES">
-                <map>
-                  <entry key="Show.Git.Branches" value="true" />
-                </map>
-              </option>
-            </State>
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="Bee" />
-    <MESSAGE value="Update several source files related to user and token handling&#10;&#10;The commit involves changes to a set of files mostly revolving around user creation, token suspension, and fetch user info functionalities. Adjustments were made to method signatures and parameters, streamlining the user and token handling process. Unnecessary lines of code and imports were also removed for better code efficiency, and Mongo database interaction codes were updated accordingly. It also includes minor changes to workspace settings and error handling." />
-    <MESSAGE value="Refactor code and remove unused imports&#10;&#10;This commit simplifies the codebase by removing unused imports across various files. Notably, unused methods and middleware initiations have been commented out. The refactoring improves readability and optimizes the use of resources. In addition, an authentication data check step was added to the user query handler file." />
-    <MESSAGE value="Refactor code for streamlined handling of user and token data&#10;&#10;Various parts of the codebase dealing with user and token handling have been refactored for improved optimization and readability. Several unnecessary imports and methods have been removed and changes have been made to how user query handlers and middleware initiations work. Unused portions of the code have been commented out for cleaner functionality." />
-    <MESSAGE value="Guard implementation" />
-    <MESSAGE value="UserModel updates + Bug fixes + Comments" />
-    <option name="LAST_COMMIT_MESSAGE" value="UserModel updates + Bug fixes + Comments" />
   </component>
 </project>

@@ -18,6 +18,8 @@ use crate::regex::{
 };
 
 impl UserModel {
+    // Sanitize = remove data that's not supposed to be shown to the front user
+    // Basically just reconstructing with only necessary fields
     pub fn sanitize(&self) -> User {
         User {
             _id: self
@@ -28,8 +30,7 @@ impl UserModel {
             email: self.email.clone(),
             username: self.username.clone(),
 
-            robux: self.robux,
-            tix: self.tix,
+            partybux: self.partybux,
 
             tier: self.tier,
 
@@ -91,8 +92,7 @@ pub struct PrivateCreateUser {
     )]
     pub username: String,
 
-    pub robux: u64,
-    pub tix: u64,
+    pub partybux: u64,
 
     pub tier: u8,
 
@@ -137,8 +137,7 @@ pub struct UserModel {
     pub email: String,
     pub username: String,
 
-    pub robux: u64,
-    pub tix: u64,
+    pub partybux: u64,
 
     pub tier: u8,
 
@@ -154,6 +153,8 @@ pub struct UserModel {
 
     pub session: String,
     pub password_session: String,
+
+    pub refresh_tokens: Vec<String>,
 
     pub password: String,
     pub authenticator_app_secret: Option<String>,

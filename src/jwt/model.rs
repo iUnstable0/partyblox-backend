@@ -13,6 +13,11 @@ pub struct EmailVerificationToken {
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct RefreshKeyToken {
+    pub user_token_hash: String,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct UserClaims {
     // Issuer
     pub iss: String,
@@ -37,17 +42,31 @@ pub struct EmailVerificationClaims {
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct RefreshKeyClaims {
+    // Issuer
+    pub iss: String,
+    // Issued at
+    pub iat: i64,
+    // Expiry
+    pub exp: i64,
+
+    pub payload: RefreshKeyToken,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
 // #[serde(untagged)]
 #[serde(tag = "sub")]
 pub enum Claims {
     User(UserClaims),
     EmailVerification(EmailVerificationClaims),
+    RefreshKey(RefreshKeyClaims),
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub enum Payloads {
     User(UserToken),
     EmailVerification(EmailVerificationToken),
+    RefreshKey(RefreshKeyToken),
 }
 
 impl Claims {
@@ -75,6 +94,12 @@ impl Claims {
                     payload,
                 })
             }
+            Payloads::RefreshKey(payload) => Claims::RefreshKey(RefreshKeyClaims {
+                iat: iat.timestamp(),
+                exp,
+                iss,
+                payload,
+            }),
         }
     }
 }

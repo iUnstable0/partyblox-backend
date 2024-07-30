@@ -9,8 +9,7 @@ pub struct User {
     pub email: String,
     pub username: String,
 
-    pub robux: u64,
-    pub tix: u64,
+    pub partybux: u64,
 
     pub tier: u8,
 
