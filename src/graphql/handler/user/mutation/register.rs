@@ -41,16 +41,13 @@ impl Mutation {
             password: input.password,
         };
 
-        let user_info = match db.user_create(new_user).await {
-            Ok(user) => user,
-            Err(e) => {
-                return if e.starts_with("BadRequest") {
-                    Err(ServiceError::BadRequest(e))
-                } else {
-                    Err(ServiceError::InternalServerError)
-                }
+        let user_info = db.user_create(new_user).await.map_err(|e| {
+            if e.starts_with("BadRequest") {
+                ServiceError::BadRequest(e)
+            } else {
+                ServiceError::InternalServerError
             }
-        };
+        })?;
 
         let user_token = create_token(
             Payloads::User(UserToken {
@@ -62,18 +59,16 @@ impl Mutation {
         )?;
 
         // FIXME
-        match create_token(
+        Ok(create_token(
             Payloads::RefreshKey(RefreshKeyToken {
                 user_token_hash: String::new(),
             }),
             Duration::days(14),
-        ) {
-            Ok(token) => Ok(Token {
-                bearer: token,
-                refresh_token: String::new(),
-            }),
-            Err(e) => Err(e.into()),
-        }
+        )
+        .map(|token| Token {
+            bearer: token,
+            refresh_token: String::new(),
+        })?)
 
         // match create_token(
         //     Payloads::User(UserToken {
