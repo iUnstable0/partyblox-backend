@@ -40,14 +40,11 @@ impl Guard for RequireAuth {
 
         let db = &ctx.data_unchecked::<MongoDB>();
 
-        let claims = match &auth_data.data {
-            Some(data) => data,
-            None => return Err(ServiceError::Unauthorized.into()),
+        let Some(claims) = &auth_data.data else {
+            return Err(ServiceError::Unauthorized.into());
         };
 
-        let suspended = db.token_is_suspended(&claims._id).await?;
-
-        if suspended {
+        if db.token_is_suspended(&claims._id).await? {
             return Err(ServiceError::Unauthorized.into());
         }
 

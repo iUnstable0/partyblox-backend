@@ -2,6 +2,8 @@ use argon2::{
     password_hash::{rand_core::OsRng, PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
     Argon2,
 };
+use std::clone;
+use std::ptr::hash;
 use time::format_description::well_known::Rfc3339;
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -15,32 +17,24 @@ use crate::graphql::handler::user::schema::User;
 use crate::errors::extract_mongo_error;
 
 pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, String> {
-    match input.validate() {
-        Ok(_) => (),
-        Err(e) => {
-            let mut error_messages: Vec<String> = Vec::new();
+    input.validate().map_err(|e| {
+        let mut error_messages: Vec<String> = Vec::new();
 
-            for (_, error) in e.errors() {
-                match error {
-                    ValidationErrorsKind::Field(validation_errors) => {
-                        for validation_error in validation_errors {
-                            match &validation_error.message {
-                                Some(message) => {
-                                    error_messages.push(format!("BadRequest: {}", message))
-                                }
-                                None => (),
-                            }
+        for (_, error) in e.errors() {
+            match error {
+                ValidationErrorsKind::Field(validation_errors) => {
+                    for validation_error in validation_errors {
+                        if let Some(message) = &validation_error.message {
+                            error_messages.push(format!("BadRequest: {}", message))
                         }
                     }
-                    _ => (),
                 }
+                _ => (),
             }
-
-            return Err(error_messages[0].clone());
-
-            // return Err(ServiceError::BadRequest(error_messages[0].clone()));
         }
-    };
+
+        error_messages[0].clone()
+    })?;
 
     let salt = SaltString::generate(&mut OsRng);
     let argon2 = Argon2::default();
@@ -49,10 +43,10 @@ pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, Str
     //     .hash_password(input.password.as_bytes(), &salt)?
     //     .to_string();
 
-    let password_hash = match argon2.hash_password(input.password.as_bytes(), &salt) {
-        Ok(hash) => hash.to_string(),
-        Err(e) => return Err(e.to_string()),
-    };
+    let password_hash = argon2
+        .hash_password(input.password.as_bytes(), &salt)
+        .map(|hash| hash.to_string())
+        .map_err(|e| e.to_string())?;
 
     let new_user = UserModel {
         _id: None,
