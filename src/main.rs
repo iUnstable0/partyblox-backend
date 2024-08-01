@@ -51,7 +51,8 @@ async fn gqli() -> HttpResponse {
         .body(playground_source(GraphQLPlaygroundConfig::new("/gql")))
 }
 
-fn main() -> Result<()> {
+#[actix_web::main]
+async fn main() -> Result<()> {
     dotenvy::dotenv().ok();
 
     env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
@@ -77,30 +78,26 @@ fn main() -> Result<()> {
 
     let port = env::var("PORT").expect("PORT not set");
 
-    actix_web::rt::System::new().block_on(async {
-        let db = MongoDB::init().await;
-        let schema_data = Schema::build(Query, Mutation, EmptySubscription)
-            .data(db)
-            .finish();
+    let db = MongoDB::init().await;
+    let schema_data = Schema::build(Query, Mutation, EmptySubscription)
+        .data(db)
+        .finish();
 
-        log::info!("Starting server at http://127.0.0.1:{}", port);
-        log::info!("Playground running at http://127.0.0.1:{}/gqli", port);
+    log::info!("Starting server at http://127.0.0.1:{}", port);
+    log::info!("Playground running at http://127.0.0.1:{}/gqli", port);
 
-        HttpServer::new(move || {
-            App::new()
-                .app_data(Data::new(schema_data.clone()))
-                .wrap(sentry_actix::Sentry::new())
-                .wrap(AuthMiddleware)
-                .service(web::resource("/gql").guard(guard::Post()).to(gql))
-                .service(web::resource("/gqli").guard(guard::Get()).to(gqli))
-                .service(routes::ping::ping)
-                .wrap(Cors::permissive())
-            // .wrap(middleware::Logger::default())
-        })
-        .bind(("127.0.0.1", port.parse().expect("Can't parse port")))?
-        .run()
-        .await
-    })?;
-
-    Ok(())
+    HttpServer::new(move || {
+        App::new()
+            .app_data(Data::new(schema_data.clone()))
+            .wrap(sentry_actix::Sentry::new())
+            .wrap(AuthMiddleware)
+            .service(web::resource("/gql").guard(guard::Post()).to(gql))
+            .service(web::resource("/gqli").guard(guard::Get()).to(gqli))
+            .service(routes::ping::ping)
+            .wrap(Cors::permissive())
+        // .wrap(middleware::Logger::default())
+    })
+    .bind(("127.0.0.1", port.parse().expect("Can't parse port")))?
+    .run()
+    .await
 }
