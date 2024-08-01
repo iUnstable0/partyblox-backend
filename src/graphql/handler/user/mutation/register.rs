@@ -59,11 +59,19 @@ impl Mutation {
                 password_session: user_info.password_session,
             }),
             3 * 24,
-        )
-        .unwrap_or_else(|e| e.into());
+        )?;
 
-        match create_token(Payloads::RefreshKey(RefreshKeyToken {}), 14 * 24) {
-            Ok(token) => Ok(Token { bearer: token }),
+        // FIXME
+        match create_token(
+            Payloads::RefreshKey(RefreshKeyToken {
+                user_token_hash: String::new(),
+            }),
+            14 * 24,
+        ) {
+            Ok(token) => Ok(Token {
+                bearer: token,
+                refresh_token: String::new(),
+            }),
             Err(e) => Err(e.into()),
         }
 

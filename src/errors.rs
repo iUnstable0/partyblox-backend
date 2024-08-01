@@ -1,6 +1,7 @@
 use std::convert::From;
 
 // use actix_web::body::BoxBody;
+use actix_web::dev::Server;
 use actix_web::{error::ResponseError, HttpResponse};
 use async_graphql::{Error as GraphQLError, ErrorExtensions};
 use serde::Serialize;
@@ -8,6 +9,7 @@ use thiserror::Error;
 
 use argon2::password_hash::Error as Argon2HashError;
 use jsonwebtoken::errors::Error as JWTError;
+use log::error;
 use mongodb::error as MongoDBError;
 
 #[derive(Debug, Clone, Error, Serialize)]
@@ -37,16 +39,15 @@ pub fn extract_mongo_error(err: &MongoDBError::Error) -> Option<(i32, String)> {
 impl ErrorExtensions for ServiceError {
     fn extend(&self) -> GraphQLError {
         match self {
-            ServiceError::InternalServerError => GraphQLError::new("Internal Server Error")
+            ServiceError::InternalServerError => GraphQLError::new(self.to_string())
                 .extend_with(|_, e| e.set("type", "INTERNAL_SERVER_ERROR")),
             ServiceError::BadRequest(s) => {
                 GraphQLError::new(s.clone()).extend_with(|_, e| e.set("type", "BAD_REQUEST"))
             }
-            ServiceError::Unauthorized => {
-                GraphQLError::new("Unauthorized").extend_with(|_, e| e.set("type", "UNAUTHORIZED"))
-            }
+            ServiceError::Unauthorized => GraphQLError::new(self.to_string())
+                .extend_with(|_, e| e.set("type", "UNAUTHORIZED")),
             ServiceError::Forbidden => {
-                GraphQLError::new("Forbidden").extend_with(|_, e| e.set("type", "FORBIDDEN"))
+                GraphQLError::new(self.to_string()).extend_with(|_, e| e.set("type", "FORBIDDEN"))
             }
         }
     }
@@ -59,8 +60,8 @@ impl ResponseError for ServiceError {
                 HttpResponse::InternalServerError().json("Internal Server Error, Please try later")
             }
             ServiceError::BadRequest(ref message) => HttpResponse::BadRequest().json(message),
-            ServiceError::Unauthorized => HttpResponse::Unauthorized().json("Unauthorized"),
-            ServiceError::Forbidden => HttpResponse::Forbidden().json("Forbidden"),
+            ServiceError::Unauthorized => HttpResponse::Unauthorized().json(self.to_string()),
+            ServiceError::Forbidden => HttpResponse::Forbidden().json(self.to_string()),
         }
     }
 }

@@ -23,7 +23,9 @@ pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, Str
                     ValidationErrorsKind::Field(validation_errors) => {
                         for validation_error in validation_errors {
                             match &validation_error.message {
-                                Some(message) => error_messages.push(format!("BadRequest: {}", message)),
+                                Some(message) => {
+                                    error_messages.push(format!("BadRequest: {}", message))
+                                }
                                 None => (),
                             }
                         }
@@ -74,6 +76,7 @@ pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, Str
 
         password: password_hash,
         authenticator_app_secret: None,
+        refresh_tokens: vec![],
     };
 
     match MongoDB::collection::<UserModel>(&ctx, "users")

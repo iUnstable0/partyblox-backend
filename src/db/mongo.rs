@@ -31,7 +31,7 @@ pub struct MongoDB {
 
 impl MongoDB {
     pub async fn init() -> Self {
-        dotenv::dotenv().ok();
+        dotenvy::dotenv().ok();
 
         let uri = match env::var("MONGODB_CONNECTION_STRING") {
             Ok(v) => v.to_string(),
