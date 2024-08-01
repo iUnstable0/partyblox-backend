@@ -1,14 +1,14 @@
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use validator::{Validate, ValidationError};
 
+use super::index_creator::IndexCreator;
 use mongodb::{
     bson::{doc, oid::ObjectId, serde_helpers::chrono_datetime_as_bson_datetime},
     options::IndexOptions,
     IndexModel,
 };
-
-use super::index_creator::IndexCreator;
+use time::format_description::well_known::Rfc3339;
+use time::OffsetDateTime;
 
 use crate::graphql::handler::user::schema::User;
 
@@ -39,7 +39,7 @@ impl UserModel {
             email_code_enabled: self.email_code_enabled,
             authenticator_app_enabled: self.authenticator_app_enabled,
 
-            created_at: self.created_at.to_rfc3339(),
+            created_at: self.created_at.format(&Rfc3339).unwrap(),
 
             session: self.session.clone(),
             password_session: self.password_session.clone(),
@@ -146,8 +146,8 @@ pub struct UserModel {
     pub email_code_enabled: bool,
     pub authenticator_app_enabled: bool,
 
-    #[serde(with = "chrono_datetime_as_bson_datetime")]
-    pub created_at: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    pub created_at: OffsetDateTime,
 
     pub key_used: String,
 

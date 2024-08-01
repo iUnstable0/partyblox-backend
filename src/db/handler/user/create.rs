@@ -2,6 +2,8 @@ use argon2::{
     password_hash::{rand_core::OsRng, PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
     Argon2,
 };
+use time::format_description::well_known::Rfc3339;
+use time::OffsetDateTime;
 use uuid::Uuid;
 use validator::{Validate, ValidationErrorsKind};
 
@@ -66,8 +68,7 @@ pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, Str
 
         email_code_enabled: input.email_code_enabled,
         authenticator_app_enabled: false,
-
-        created_at: chrono::Utc::now(),
+        created_at: OffsetDateTime::now_utc(),
 
         key_used: input.key_used,
 
@@ -99,7 +100,7 @@ pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, Str
             email_code_enabled: new_user.email_code_enabled,
             authenticator_app_enabled: new_user.authenticator_app_enabled,
 
-            created_at: new_user.created_at.to_rfc3339(),
+            created_at: new_user.created_at.format(&Rfc3339).unwrap(),
 
             session: new_user.session,
             password_session: new_user.password_session,

@@ -1004,9 +1004,7 @@ checksum = "a21f936df1771bf62b77f047b726c4625ff2e8aa607c01ec06e5a05bd8463401"
 dependencies = [
  "android-tzdata",
  "iana-time-zone",
- "js-sys",
  "num-traits",
- "wasm-bindgen",
  "windows-targets 0.52.6",
 ]
 
@@ -1231,6 +1229,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
 dependencies = [
  "powerfmt",
+ "serde",
 ]
 
 [[package]]
@@ -2406,7 +2405,6 @@ dependencies = [
  "async-graphql",
  "async-graphql-actix-web",
  "async-trait",
- "chrono",
  "dotenvy",
  "env_logger",
  "futures",
@@ -2420,6 +2418,7 @@ dependencies = [
  "sentry-actix",
  "serde",
  "thiserror",
+ "time",
  "tokio",
  "uuid",
  "validator",

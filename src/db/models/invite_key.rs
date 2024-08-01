@@ -1,18 +1,17 @@
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
+use super::index_creator::IndexCreator;
 use mongodb::{
     bson::{doc, oid::ObjectId, serde_helpers::chrono_datetime_as_bson_datetime},
     options::IndexOptions,
     IndexModel,
 };
-
-use super::index_creator::IndexCreator;
+use time::OffsetDateTime;
 
 pub struct PrivateCreateInviteKey {
     pub key: String,
 
-    pub created_at: DateTime<Utc>,
+    pub created_at: OffsetDateTime,
 
     pub created_by: String,
 }
@@ -38,8 +37,7 @@ pub struct InviteKeyModel {
     pub key: String,
     pub used: bool,
 
-    #[serde(with = "chrono_datetime_as_bson_datetime")]
-    pub created_at: DateTime<Utc>,
+    pub created_at: OffsetDateTime,
 
     pub created_by: String,
 }

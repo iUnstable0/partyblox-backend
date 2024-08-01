@@ -1,6 +1,6 @@
-use async_graphql::{Context, Object};
-
 use super::super::schema::PublicCreateUser;
+use async_graphql::{Context, Object};
+use time::Duration;
 
 use crate::db::models::user::PrivateCreateUser;
 use crate::db::mongo::MongoDB;
@@ -58,7 +58,7 @@ impl Mutation {
                 session: user_info.session,
                 password_session: user_info.password_session,
             }),
-            3 * 24,
+            Duration::days(3),
         )?;
 
         // FIXME
@@ -66,7 +66,7 @@ impl Mutation {
             Payloads::RefreshKey(RefreshKeyToken {
                 user_token_hash: String::new(),
             }),
-            14 * 24,
+            Duration::days(14),
         ) {
             Ok(token) => Ok(Token {
                 bearer: token,

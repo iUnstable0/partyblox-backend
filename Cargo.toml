@@ -14,7 +14,7 @@ actix-cors = "0.7.0"
 log = "0.4.21"
 env_logger = "0.11.3"
 dotenvy = "0.15.7"
-chrono = "0.4.35"
+time = { version = "0.3.36", features = ["serde"] }
 serde = "1.0.197"
 async-graphql = "7.0.3"
 async-graphql-actix-web = "7.0.3"

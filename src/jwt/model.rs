@@ -1,4 +1,6 @@
 use serde::{Deserialize, Serialize};
+use std::ops::Add;
+use time::{Duration, OffsetDateTime};
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct UserToken {
@@ -70,32 +72,29 @@ pub enum Payloads {
 }
 
 impl Claims {
-    pub(crate) fn new(payload: Payloads, auth_duration_in_hour: u16) -> Self {
-        let iat = chrono::Utc::now();
+    pub(crate) fn new(payload: Payloads, expiration: Duration) -> Self {
+        let iat = OffsetDateTime::now_utc();
 
         let iss = "partyblox".to_string();
-        let exp = iat
-            .checked_add_signed(chrono::Duration::hours(auth_duration_in_hour as i64))
-            .unwrap()
-            .timestamp();
+        let exp = iat.add(expiration).unix_timestamp();
 
         match payload {
             Payloads::User(payload) => Claims::User(UserClaims {
-                iat: iat.timestamp(),
+                iat: iat.unix_timestamp(),
                 exp,
                 iss,
                 payload,
             }),
             Payloads::EmailVerification(payload) => {
                 Claims::EmailVerification(EmailVerificationClaims {
-                    iat: iat.timestamp(),
+                    iat: iat.unix_timestamp(),
                     exp,
                     iss,
                     payload,
                 })
             }
             Payloads::RefreshKey(payload) => Claims::RefreshKey(RefreshKeyClaims {
-                iat: iat.timestamp(),
+                iat: iat.unix_timestamp(),
                 exp,
                 iss,
                 payload,
