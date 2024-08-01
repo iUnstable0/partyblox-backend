@@ -42,10 +42,7 @@ impl MongoDB {
             .await
             .expect("Error connecting to MongoDB");
 
-        let db = client.database(
-            &env::var("MONGODB_DATABASE")
-                .expect("MONGODB_DATABASE not set"),
-        );
+        let db = client.database(&env::var("MONGODB_DATABASE").expect("MONGODB_DATABASE not set"));
 
         MongoDB { db }
     }
@@ -61,7 +58,7 @@ impl MongoDB {
     }
 
     // User
-    
+
     pub async fn user_create(&self, input: PrivateCreateUser) -> Result<User, String> {
         user::create::invoke(self, input).await
     }

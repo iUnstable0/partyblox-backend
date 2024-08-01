@@ -9,8 +9,8 @@ use crate::db::mongo::MongoDB;
 use crate::errors::{ServiceError, ServiceResult};
 
 use crate::graphql::guard::RequireAuth;
-use crate::graphql::query::Query;
 use crate::graphql::handler::user::schema::User;
+use crate::graphql::query::Query;
 
 #[Object]
 impl Query {

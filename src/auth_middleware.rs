@@ -1,4 +1,4 @@
-//  ________________________________________ 
+//  ________________________________________
 // / This middleware performs the following \
 // | tasks:                                 |
 // |                                        |
@@ -19,7 +19,7 @@
 // | Further verification using a database  |
 // | connection is required to ensure the   |
 // \ token's validity.                      /
-//  ---------------------------------------- 
+//  ----------------------------------------
 //         \   ^__^
 //          \  (oo)\_______
 //             (__)\       )\/\

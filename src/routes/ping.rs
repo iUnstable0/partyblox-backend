@@ -1,4 +1,4 @@
-use actix_web::{get};
+use actix_web::get;
 
 #[get("/")]
 pub async fn ping() -> String {
