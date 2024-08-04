@@ -8,10 +8,9 @@ use actix_web::{
 };
 
 use async_graphql::{
-    http::{playground_source, GraphQLPlaygroundConfig},
+    http::{playground_source, GraphQLPlaygroundConfig, GraphiQLSource},
     EmptySubscription, Schema,
 };
-use async_graphql_actix_web::{GraphQLRequest, GraphQLResponse};
 
 mod auth_middleware;
 mod db;
@@ -21,37 +20,53 @@ mod jwt;
 mod regex;
 mod routes;
 
+use async_graphql_axum::{GraphQL, GraphQLRequest, GraphQLResponse};
 use auth_middleware::{AuthData, AuthMiddleware};
+use axum::{
+    debug_handler,
+    extract::State,
+    response::{Html, IntoResponse},
+    routing::{get, post},
+    Router,
+};
 use db::mongo::MongoDB;
 use graphql::{mutation::Mutation, query::Query};
+use tokio::net::TcpListener;
+use tower_http::cors::CorsLayer;
 
 type AppSchema = Schema<Query, Mutation, EmptySubscription>;
 
-async fn gql(
-    schema: Data<AppSchema>,
-    req: GraphQLRequest,
-    http_req: HttpRequest,
-    // auth_data: AuthData,
-) -> GraphQLResponse {
-    let auth_data = http_req
-        .extensions()
-        .get::<AuthData>()
-        .cloned()
-        .unwrap_or_default();
-
-    schema
-        .execute(req.into_inner().data(auth_data))
-        .await
-        .into()
+#[derive(Clone)]
+struct AppState {
+    mongo_db: MongoDB,
 }
 
-async fn gqli() -> HttpResponse {
-    HttpResponse::Ok()
-        .content_type("text/html; charset=utf-8")
-        .body(playground_source(GraphQLPlaygroundConfig::new("/gql")))
+impl AppState {
+    pub fn new(mongo_db: MongoDB) -> Self {
+        Self { mongo_db }
+    }
 }
 
-#[actix_web::main]
+#[debug_handler]
+async fn gql(State(schema): State<AppSchema>, req: GraphQLRequest) -> GraphQLResponse {
+    // let auth_data = http_req
+    //     .extensions()
+    //     .get::<AuthData>()
+    //     .cloned()
+    //     .unwrap_or_default();
+
+    schema.execute(req.into_inner()).await.into()
+}
+
+async fn gqlplayground() -> impl IntoResponse {
+    Html(playground_source(GraphQLPlaygroundConfig::new("/gql")))
+}
+
+async fn graphiql() -> impl IntoResponse {
+    Html(GraphiQLSource::build().endpoint("/gql").finish())
+}
+
+#[tokio::main]
 async fn main() -> Result<()> {
     dotenvy::dotenv().ok();
 
@@ -77,27 +92,22 @@ async fn main() -> Result<()> {
     ));
 
     let port = env::var("PORT").expect("PORT not set");
+    let listener = TcpListener::bind(format!("127.0.0.1:{port}"))
+        .await
+        .unwrap();
 
     let db = MongoDB::init().await;
-    let schema_data = Schema::build(Query, Mutation, EmptySubscription)
-        .data(db)
+    let schema = Schema::build(Query, Mutation, EmptySubscription)
+        .data(db.clone())
         .finish();
 
     log::info!("Starting server at http://127.0.0.1:{}", port);
     log::info!("Playground running at http://127.0.0.1:{}/gqli", port);
+    let state = AppState::new(db);
+    let router = Router::new()
+        .route("/gql", get(graphiql).post_service(GraphQL::new(schema)))
+        .layer(CorsLayer::permissive())
+        .with_state(state);
 
-    HttpServer::new(move || {
-        App::new()
-            .app_data(Data::new(schema_data.clone()))
-            .wrap(sentry_actix::Sentry::new())
-            .wrap(AuthMiddleware)
-            .service(web::resource("/gql").guard(guard::Post()).to(gql))
-            .service(web::resource("/gqli").guard(guard::Get()).to(gqli))
-            .service(routes::ping::ping)
-            .wrap(Cors::permissive())
-        // .wrap(middleware::Logger::default())
-    })
-    .bind(("127.0.0.1", port.parse().expect("Can't parse port")))?
-    .run()
-    .await
+    axum::serve(listener, router).await
 }

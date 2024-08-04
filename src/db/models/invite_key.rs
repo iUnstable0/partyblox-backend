@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use super::index_creator::IndexCreator;
 use mongodb::{
-    bson::{doc, oid::ObjectId, serde_helpers::chrono_datetime_as_bson_datetime},
+    bson::{doc, oid::ObjectId},
     options::IndexOptions,
     IndexModel,
 };

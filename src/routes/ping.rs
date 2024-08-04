@@ -1,6 +1,5 @@
-use actix_web::get;
+use axum::response::{Html, IntoResponse};
 
-#[get("/")]
-pub async fn ping() -> String {
-    "Pong!".to_string()
+pub async fn ping() -> impl IntoResponse {
+    Html("Pong!")
 }
