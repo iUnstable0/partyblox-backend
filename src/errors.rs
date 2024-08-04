@@ -9,7 +9,6 @@ use thiserror::Error;
 
 use argon2::password_hash::Error as Argon2HashError;
 use jsonwebtoken::errors::Error as JWTError;
-use log::error;
 use mongodb::error as MongoDBError;
 
 #[derive(Debug, Clone, Error, Serialize)]

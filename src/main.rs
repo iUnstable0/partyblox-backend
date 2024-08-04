@@ -1,16 +1,12 @@
-use std::{env, io::Result};
-
-use actix_cors::Cors;
-use actix_web::{
-    guard,
-    web::{self, Data},
-    App, HttpMessage, HttpRequest, HttpResponse, HttpServer,
-};
-
 use async_graphql::{
     http::{playground_source, GraphQLPlaygroundConfig, GraphiQLSource},
     EmptySubscription, Schema,
 };
+use std::fmt::{Display, Formatter};
+use std::{env, io::Result, str::FromStr};
+
+#[macro_use]
+pub extern crate tracing;
 
 mod auth_middleware;
 mod db;
@@ -33,6 +29,7 @@ use db::mongo::MongoDB;
 use graphql::{mutation::Mutation, query::Query};
 use tokio::net::TcpListener;
 use tower_http::cors::CorsLayer;
+use tracing_subscriber::{EnvFilter, FmtSubscriber};
 
 type AppSchema = Schema<Query, Mutation, EmptySubscription>;
 
@@ -66,26 +63,80 @@ async fn graphiql() -> impl IntoResponse {
     Html(GraphiQLSource::build().endpoint("/gql").finish())
 }
 
+enum Environment {
+    Development,
+    Production,
+}
+
+impl Environment {
+    fn is_dev(&self) -> bool {
+        matches!(self, Self::Development)
+    }
+
+    fn is_prod(&self) -> bool {
+        matches!(self, Self::Production)
+    }
+}
+
+impl Default for Environment {
+    fn default() -> Self {
+        Self::Development
+    }
+}
+
+impl Display for Environment {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "{}",
+            match self {
+                Environment::Development => "development",
+                Environment::Production => "production",
+            }
+        )
+    }
+}
+impl FromStr for Environment {
+    type Err = String;
+
+    fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
+        match s.to_lowercase().as_str() {
+            "dev" | "development" => Ok(Self::Development),
+            "prod" | "production" => Ok(Self::Production),
+            other => Err(format!("Cannot parse environment '{other}'")),
+        }
+    }
+}
+
 #[tokio::main]
 async fn main() -> Result<()> {
     dotenvy::dotenv().ok();
 
-    env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
+    let subscriber = FmtSubscriber::builder()
+        .pretty()
+        .with_env_filter(
+            EnvFilter::try_from_default_env().unwrap_or(
+                format!("{pkg}=info", pkg = env!("CARGO_PKG_NAME"))
+                    .parse()
+                    .unwrap(),
+            ),
+        )
+        .finish();
+    tracing::subscriber::set_global_default(subscriber).unwrap();
 
     let sentry_dsn = env::var("SENTRY_DSN").unwrap_or_else(|_| "".to_string());
-    let environment = env::var("ENVIRONMENT").expect("ENVIRONMENT not set");
+    let environment: Environment = env::var("ENVIRONMENT")
+        .ok()
+        .map(|var| var.parse().unwrap())
+        .unwrap_or_default();
 
-    let sentry_traces_sample_rate = if environment == "development" {
-        1.0
-    } else {
-        0.2
-    };
+    let sentry_traces_sample_rate = if environment.is_dev() { 1.0 } else { 0.2 };
 
     let _guard = sentry::init((
         sentry_dsn,
         sentry::ClientOptions {
             release: sentry::release_name!(),
-            environment: Some(environment.into()),
+            environment: Some(environment.to_string().into()),
             traces_sample_rate: sentry_traces_sample_rate,
             ..Default::default()
         },
@@ -101,8 +152,8 @@ async fn main() -> Result<()> {
         .data(db.clone())
         .finish();
 
-    log::info!("Starting server at http://127.0.0.1:{}", port);
-    log::info!("Playground running at http://127.0.0.1:{}/gqli", port);
+    info!("Starting server at http://127.0.0.1:{}", port);
+    info!("Playground running at http://127.0.0.1:{}/gqli", port);
     let state = AppState::new(db);
     let router = Router::new()
         .route("/gql", get(graphiql).post_service(GraphQL::new(schema)))
