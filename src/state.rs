@@ -4,7 +4,7 @@ use std::fmt::{Display, Formatter};
 use std::str::FromStr;
 
 #[derive(Clone)]
-struct AppState {
+pub struct AppState {
     mongo_db: MongoDB,
     environment: Environment,
 }

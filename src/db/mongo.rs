@@ -29,19 +29,19 @@ pub struct MongoDB {
 }
 
 impl MongoDB {
-    pub async fn init() -> Self {
+    pub async fn new() -> Self {
         dotenvy::dotenv().ok();
 
-        let uri = match env::var("MONGODB_CONNECTION_STRING") {
-            Ok(v) => v.to_string(),
-            Err(_) => "Error getting MONGODB_CONNECTION_STRING".to_string(),
-        };
+        let uri = env::var("MONGODB").expect("MONGODB must be set to valid connection string");
 
         let client = Client::with_uri_str(uri)
             .await
             .expect("Error connecting to MongoDB");
 
-        let db = client.database(&env::var("MONGODB_DATABASE").expect("MONGODB_DATABASE not set"));
+        let db =
+            client.database(&env::var("MONGODB_DATABASE").expect("MONGODB_DATABASE must be set"));
+
+        info!("Connected with '{}' MongoDB", db.name());
 
         MongoDB { db }
     }

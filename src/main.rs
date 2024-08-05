@@ -19,11 +19,9 @@ mod routes;
 mod setup;
 mod state;
 
-use crate::state::{Environment, Port};
+use crate::state::{AppState, Environment, Port};
 use async_graphql_axum::{GraphQL, GraphQLRequest, GraphQLResponse};
 use axum::extract::Request;
-use axum::handler::Handler;
-use axum::http::StatusCode;
 use axum::{
     debug_handler,
     extract::State,
@@ -57,11 +55,12 @@ async fn main() -> Result<()> {
     dotenvy::dotenv().ok();
 
     let environment: Environment = Environment::from_env();
-    info!("Environment: {environment}");
 
     let _guard = setup::init_sentry(&environment);
 
     setup::init_tracing_subscriber();
+
+    info!("Environment: {environment}");
 
     let sentry_layer = ServiceBuilder::new().layer(NewSentryLayer::<Request>::new_from_top());
 
@@ -71,21 +70,22 @@ async fn main() -> Result<()> {
         .unwrap();
     let addr = listener.local_addr().unwrap();
 
-    // let db = MongoDB::init().await;
+    let db = MongoDB::new().await;
     let schema = Schema::build(Query, Mutation, EmptySubscription)
-        // .data(db.clone())
+        .data(db.clone())
         .finish();
 
     info!("Starting server at http://{}", addr);
-    info!("Playground running at http://{addr}/gqli");
-    // let state = AppState::new(db);
+    info!("Playground running at http://{addr}/gqlpg");
+
+    let state = AppState::new(db, environment);
     let router = Router::new()
         .route("/", get(|| async { Html("<h1>Hello bobux</h1>") }))
         .route("/gql", get(graphiql).post_service(GraphQL::new(schema)))
         .route("/gqlpg", get(gqlplayground))
         .layer(CorsLayer::permissive())
-        .layer(sentry_layer);
-    // .with_state(state);
+        .layer(sentry_layer)
+        .with_state(state);
 
     axum::serve(listener, router).await
 }
