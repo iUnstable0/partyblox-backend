@@ -33,9 +33,11 @@ mongodb = { version = "2.8.2", default-features = false, features = [
 uuid = { version = "1.8.0", features = ["v4"] }
 validator = { version = "0.16", features = ["derive"] }
 
-sentry = { version = "0.32.2", features = ["tracing"] }
+sentry = { version = "0.34.0", features = ["tower", "tracing"] }
 axum = { version = "0.7.5", features = ["macros"] }
 axum-extra = "0.9.3"
 tower-http = { version = "0.5.2", features = ["cors", "trace"] }
 tracing = "0.1.40"
 tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }
+tower = { version = "0.4.13", features = ["timeout"] }
+#sentry-tracing = "0.34.0"

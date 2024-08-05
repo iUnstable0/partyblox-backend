@@ -3,6 +3,7 @@ use async_graphql::{
     EmptySubscription, Schema,
 };
 use std::fmt::{Display, Formatter};
+use std::time::Duration;
 use std::{env, io::Result, str::FromStr};
 
 #[macro_use]
@@ -18,6 +19,9 @@ mod routes;
 
 use async_graphql_axum::{GraphQL, GraphQLRequest, GraphQLResponse};
 use auth_middleware::{AuthData, AuthMiddleware};
+use axum::extract::Request;
+use axum::handler::Handler;
+use axum::http::StatusCode;
 use axum::{
     debug_handler,
     extract::State,
@@ -27,8 +31,12 @@ use axum::{
 };
 use db::mongo::MongoDB;
 use graphql::{mutation::Mutation, query::Query};
+use sentry::integrations::tower::NewSentryLayer;
 use tokio::net::TcpListener;
+use tower::ServiceBuilder;
 use tower_http::cors::CorsLayer;
+use tracing_subscriber::layer::SubscriberExt;
+use tracing_subscriber::util::SubscriberInitExt;
 use tracing_subscriber::{EnvFilter, FmtSubscriber};
 
 type AppSchema = Schema<Query, Mutation, EmptySubscription>;
@@ -112,26 +120,13 @@ impl FromStr for Environment {
 async fn main() -> Result<()> {
     dotenvy::dotenv().ok();
 
-    let subscriber = FmtSubscriber::builder()
-        .pretty()
-        .with_env_filter(
-            EnvFilter::try_from_default_env().unwrap_or(
-                format!("{pkg}=info", pkg = env!("CARGO_PKG_NAME"))
-                    .parse()
-                    .unwrap(),
-            ),
-        )
-        .finish();
-    tracing::subscriber::set_global_default(subscriber).unwrap();
-
-    let sentry_dsn = env::var("SENTRY_DSN").unwrap_or_else(|_| "".to_string());
     let environment: Environment = env::var("ENVIRONMENT")
         .ok()
         .map(|var| var.parse().unwrap())
         .unwrap_or_default();
 
+    let sentry_dsn = env::var("SENTRY_DSN").unwrap_or_default();
     let sentry_traces_sample_rate = if environment.is_dev() { 1.0 } else { 0.2 };
-
     let _guard = sentry::init((
         sentry_dsn,
         sentry::ClientOptions {
@@ -142,23 +137,58 @@ async fn main() -> Result<()> {
         },
     ));
 
+    FmtSubscriber::builder()
+        .pretty()
+        .with_env_filter(
+            EnvFilter::try_from_default_env().unwrap_or(
+                format!("{pkg}=info", pkg = env!("CARGO_PKG_NAME").replace("-", "_"))
+                    .parse()
+                    .unwrap(),
+            ),
+        )
+        .finish()
+        .with(sentry::integrations::tracing::layer())
+        .init();
+
+    // tracing_subscriber::registry()
+    //     .with(tracing_subscriber::fmt::layer())
+    //     .with(sentry::integrations::tracing::layer())
+    //     .init();
+    info!("Environment: {environment}");
+    error!("Main error");
+    tracing::error!(
+        field = "somethingI", // will become a context field
+        tags.custom = "bro",  // will become a tag in Sentry
+        "this is an error with a custom tag",
+    );
+    let sentry_layer = ServiceBuilder::new().layer(NewSentryLayer::<Request>::new_from_top());
     let port = env::var("PORT").expect("PORT not set");
     let listener = TcpListener::bind(format!("127.0.0.1:{port}"))
         .await
         .unwrap();
 
-    let db = MongoDB::init().await;
+    // let db = MongoDB::init().await;
     let schema = Schema::build(Query, Mutation, EmptySubscription)
-        .data(db.clone())
+        // .data(db.clone())
         .finish();
-
-    info!("Starting server at http://127.0.0.1:{}", port);
-    info!("Playground running at http://127.0.0.1:{}/gqli", port);
-    let state = AppState::new(db);
+    let addr = listener.local_addr().unwrap();
+    info!("Starting server at http://{}", addr);
+    info!("Playground running at http://{addr}/gqli");
+    // let state = AppState::new(db);
     let router = Router::new()
+        .route(
+            "/",
+            get(|| async {
+                error!("Blah blah");
+                return StatusCode::INTERNAL_SERVER_ERROR;
+                panic!("Oh no, not again!");
+                Html("<h1>Hello bobux</h1>");
+            }),
+        )
         .route("/gql", get(graphiql).post_service(GraphQL::new(schema)))
         .layer(CorsLayer::permissive())
-        .with_state(state);
+        .layer(sentry_layer);
+    // .with_state(state);
 
     axum::serve(listener, router).await
 }
