@@ -4,8 +4,8 @@ use time::Duration;
 
 use crate::db::models::user::PrivateCreateUser;
 use crate::db::mongo::MongoDB;
-
-use crate::errors::{extract_mongo_error, ServiceError, ServiceResult};
+use crate::errors::ServiceError;
+// use crate::errors::{extract_mongo_error, ServiceError, ServiceResult};
 
 use crate::graphql::mutation::Mutation;
 use crate::graphql::shared_schema::Token;
@@ -21,7 +21,7 @@ impl Mutation {
         &self,
         ctx: &Context<'_>,
         input: PublicCreateUser,
-    ) -> ServiceResult<Token> {
+    ) -> Result<Token, anyhow::Error> {
         let db = &ctx.data_unchecked::<MongoDB>();
 
         let new_user = PrivateCreateUser {

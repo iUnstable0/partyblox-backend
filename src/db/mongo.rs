@@ -22,7 +22,6 @@ use crate::db::models::{
 use crate::graphql::handler::user::schema::User;
 
 use crate::db::handler::{token, user};
-use crate::errors::ServiceResult;
 
 #[derive(Debug, Clone)]
 pub struct MongoDB {

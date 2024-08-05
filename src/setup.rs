@@ -1,6 +1,24 @@
 use crate::state::Environment;
 use sentry::ClientInitGuard;
 use std::env;
+use tracing_subscriber::layer::SubscriberExt;
+use tracing_subscriber::util::SubscriberInitExt;
+use tracing_subscriber::{EnvFilter, FmtSubscriber};
+
+pub fn init_tracing_subscriber() {
+    FmtSubscriber::builder()
+        .pretty()
+        .with_env_filter(
+            EnvFilter::try_from_default_env().unwrap_or(
+                format!("{pkg}=info", pkg = env!("CARGO_PKG_NAME").replace("-", "_"))
+                    .parse()
+                    .unwrap(),
+            ),
+        )
+        .finish()
+        .with(sentry::integrations::tracing::layer())
+        .init()
+}
 
 pub fn init_sentry(environment: &Environment) -> Option<ClientInitGuard> {
     let sentry_dsn = env::var("SENTRY_DSN")

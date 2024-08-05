@@ -8,7 +8,6 @@ use validator::Validate;
 
 use crate::db::models::invite_key::InviteKeyModel;
 use crate::db::mongo::MongoDB;
-use crate::errors::ServiceResult;
 
 #[derive(InputObject, Validate, Deserialize)]
 pub struct PublicCreateInviteKey {

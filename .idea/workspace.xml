@@ -9,7 +9,17 @@
   <component name="ChangeListManager">
     <list default="true" id="0ff38fc5-dda6-47b4-9f82-8c86ec8f60ec" name="Changes" comment="clean matching">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.lock" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Cargo.toml" beforeDir="false" afterPath="$PROJECT_DIR$/Cargo.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/auth_middleware.rs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/handler/invite_key/create.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/handler/invite_key/create.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/mongo.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/mongo.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/errors.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/errors.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/graphql/guard.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/guard.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/mutation/register.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/mutation/register.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/graphql/handler/user/query/user.rs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/setup.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/setup.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -199,7 +209,7 @@
       <workItem from="1722522219673" duration="244000" />
       <workItem from="1722522473250" duration="4659000" />
       <workItem from="1722781538764" duration="1348000" />
-      <workItem from="1722841190429" duration="8932000" />
+      <workItem from="1722841190429" duration="10827000" />
     </task>
     <task id="LOCAL-00001" summary="make it compile">
       <option name="closed" value="true" />
