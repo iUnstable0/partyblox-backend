@@ -1,4 +1,5 @@
 use axum::async_trait;
+use axum::extract::FromRef;
 use axum::{
     extract::FromRequestParts,
     http::{request::Parts, StatusCode},
@@ -10,6 +11,8 @@ use serde::{Deserialize, Serialize};
 use std::ops::Add;
 use time::{Duration, OffsetDateTime};
 
+use crate::state::secrets::JwtKeys;
+
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct UserToken {
     pub _id: String,
@@ -20,12 +23,13 @@ pub struct UserToken {
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Claims {
     /// Issuer
-    pub iss: String,
+    iss: String,
     /// Issued at
-    pub iat: i64,
+    iat: i64,
     /// Expiry
-    pub exp: i64,
-    pub payload: String,
+    exp: i64,
+    /// Subject
+    sub: u64,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
@@ -46,7 +50,7 @@ impl Claims {
             iss,
             iat: iat.unix_timestamp(),
             exp,
-            payload: String::from(""),
+            sub: 0,
         }
     }
 }
@@ -57,6 +61,7 @@ const JWT_REFRESH_COOKIE_NAME: &str = "jwt-refresh";
 impl<S> FromRequestParts<S> for Claims
 where
     S: Send + Sync,
+    JwtKeys: FromRef<S>,
 {
     type Rejection = Response;
 
@@ -65,11 +70,15 @@ where
             .extract::<CookieJar>()
             .await
             .map_err(|err| err.into_response())?;
+        let keys = JwtKeys::from_ref(state);
         let Some(cookie) = jar.get(JWT_ACCESS_COOKIE_NAME) else {
             return Err(StatusCode::FORBIDDEN.into_response());
         };
 
-        // let claims = decode_jwt(cookie.value(), )
-        todo!()
+        let claims = keys
+            .decode::<Claims>(cookie.value())
+            .map_err(|_| StatusCode::FORBIDDEN.into_response())?;
+
+        Ok(claims)
     }
 }
