@@ -32,7 +32,7 @@ validator = { version = "0.16", features = ["derive"] }
 
 sentry = { version = "0.34.0", features = ["tower", "tracing"] }
 axum = { version = "0.7.5", features = ["macros"] }
-axum-extra = "0.9.3"
+axum-extra = { version = "0.9.3", features = ["cookie"] }
 tower-http = { version = "0.5.2", features = ["cors", "trace"] }
 tracing = "0.1.40"
 tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }

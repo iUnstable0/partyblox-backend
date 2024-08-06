@@ -1,6 +1,3 @@
-use std::convert::From;
-
-// use actix_web::body::BoxBody;
 use async_graphql::{Error as GraphQLError, ErrorExtensions};
 use serde::Serialize;
 use thiserror::Error;

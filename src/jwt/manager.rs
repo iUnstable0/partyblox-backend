@@ -1,4 +1,4 @@
-use crate::jwt::model::{Claims, Payloads};
+use crate::jwt::model::Claims;
 use jsonwebtoken::{
     decode, encode, errors::Error as JwtError, Algorithm, DecodingKey, EncodingKey, Header,
     Validation,
@@ -6,7 +6,9 @@ use jsonwebtoken::{
 use std::env;
 use time::Duration;
 
-pub fn create_token(payload: Payloads, expiration: Duration) -> Result<String, JwtError> {
+use super::model::PayloadKind;
+
+pub fn create_token(payload: PayloadKind, expiration: Duration) -> Result<String, JwtError> {
     let private_key = env::var("JWT_SECRET").expect("JWT_SECRET must be set");
     let encoding_key = EncodingKey::from_ed_pem(private_key.as_bytes()).unwrap();
 
@@ -23,3 +25,8 @@ pub fn decode_token(token: &str) -> Result<Claims, JwtError> {
 
     token_data.map(|data| data.claims)
 }
+
+// #[test]
+// fn encode_token() {
+//     let res = create_token(Payloads::User(()), expiration)
+// }

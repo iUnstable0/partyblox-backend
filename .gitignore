@@ -144,3 +144,4 @@ target/
 
 *.env
 !.env.example
+*.pem

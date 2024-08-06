@@ -10,10 +10,7 @@ use crate::errors::ServiceError;
 use crate::graphql::mutation::Mutation;
 use crate::graphql::shared_schema::Token;
 
-use crate::jwt::{
-    manager::create_token,
-    model::{Payloads, RefreshKeyToken, UserToken},
-};
+use crate::jwt::{manager::create_token, model::UserToken};
 
 #[Object]
 impl Mutation {
@@ -49,26 +46,27 @@ impl Mutation {
             }
         })?;
 
-        let user_token = create_token(
-            Payloads::User(UserToken {
-                _id: user_info._id,
-                session: user_info.session,
-                password_session: user_info.password_session,
-            }),
-            Duration::days(3),
-        )?;
+        todo!()
+        // let user_token = create_token(
+        //     Payloads::User(UserToken {
+        //         _id: user_info._id,
+        //         session: user_info.session,
+        //         password_session: user_info.password_session,
+        //     }),
+        //     Duration::days(3),
+        // )?;
 
-        // FIXME
-        Ok(create_token(
-            Payloads::RefreshKey(RefreshKeyToken {
-                user_token_hash: String::new(),
-            }),
-            Duration::days(14),
-        )
-        .map(|token| Token {
-            bearer: token,
-            refresh_token: String::new(),
-        })?)
+        // // FIXME
+        // Ok(create_token(
+        //     Payloads::RefreshKey(RefreshKeyToken {
+        //         user_token_hash: String::new(),
+        //     }),
+        //     Duration::days(14),
+        // )
+        // .map(|token| Token {
+        //     bearer: token,
+        //     refresh_token: String::new(),
+        // })?)
 
         // match create_token(
         //     Payloads::User(UserToken {

@@ -1,11 +1,12 @@
+use std::error::Error;
+
 use ::sentry::integrations::tower::NewSentryLayer;
 use async_graphql::{
     http::{playground_source, GraphQLPlaygroundConfig, GraphiQLSource},
     EmptySubscription, Schema,
 };
-use std::fmt::{Display, Formatter};
-use std::time::Duration;
-use std::{env, io::Result, str::FromStr};
+use setup::Port;
+use state::environment::Environment;
 
 #[macro_use]
 pub extern crate tracing;
@@ -19,7 +20,7 @@ mod routes;
 mod setup;
 mod state;
 
-use crate::state::{AppState, Environment, Port};
+use crate::state::AppState;
 use async_graphql_axum::{GraphQL, GraphQLRequest, GraphQLResponse};
 use axum::extract::Request;
 use axum::{
@@ -51,7 +52,7 @@ async fn graphiql() -> impl IntoResponse {
 }
 
 #[tokio::main]
-async fn main() -> Result<()> {
+async fn main() -> Result<(), std::io::Error> {
     dotenvy::dotenv().ok();
 
     let environment: Environment = Environment::from_env();

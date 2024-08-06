@@ -1,3 +1,11 @@
+use axum::async_trait;
+use axum::{
+    extract::FromRequestParts,
+    http::{request::Parts, StatusCode},
+    response::{IntoResponse, Response},
+    RequestPartsExt,
+};
+use axum_extra::extract::CookieJar;
 use serde::{Deserialize, Serialize};
 use std::ops::Add;
 use time::{Duration, OffsetDateTime};
@@ -10,95 +18,58 @@ pub struct UserToken {
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct EmailVerificationToken {
-    pub email: String,
-}
-
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct RefreshKeyToken {
-    pub user_token_hash: String,
-}
-
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct UserClaims {
-    // Issuer
+pub struct Claims {
+    /// Issuer
     pub iss: String,
-    // Issued at
+    /// Issued at
     pub iat: i64,
-    // Expiry
+    /// Expiry
     pub exp: i64,
-
-    pub payload: UserToken,
+    pub payload: String,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct EmailVerificationClaims {
-    // Issuer
-    pub iss: String,
-    // Issued at
-    pub iat: i64,
-    // Expiry
-    pub exp: i64,
-
-    pub payload: EmailVerificationToken,
-}
-
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct RefreshKeyClaims {
-    // Issuer
-    pub iss: String,
-    // Issued at
-    pub iat: i64,
-    // Expiry
-    pub exp: i64,
-
-    pub payload: RefreshKeyToken,
-}
-
-#[derive(Debug, Serialize, Deserialize, Clone)]
-// #[serde(untagged)]
-#[serde(tag = "sub")]
-pub enum Claims {
-    User(UserClaims),
-    EmailVerification(EmailVerificationClaims),
-    RefreshKey(RefreshKeyClaims),
-}
-
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub enum Payloads {
-    User(UserToken),
-    EmailVerification(EmailVerificationToken),
-    RefreshKey(RefreshKeyToken),
+pub enum PayloadKind {
+    User,
+    EmailVerification,
+    RefreshToken,
 }
 
 impl Claims {
-    pub(crate) fn new(payload: Payloads, expiration: Duration) -> Self {
+    pub(crate) fn new(kind: PayloadKind, expiration: Duration) -> Self {
         let iat = OffsetDateTime::now_utc();
 
         let iss = "partyblox".to_string();
         let exp = iat.add(expiration).unix_timestamp();
 
-        match payload {
-            Payloads::User(payload) => Claims::User(UserClaims {
-                iat: iat.unix_timestamp(),
-                exp,
-                iss,
-                payload,
-            }),
-            Payloads::EmailVerification(payload) => {
-                Claims::EmailVerification(EmailVerificationClaims {
-                    iat: iat.unix_timestamp(),
-                    exp,
-                    iss,
-                    payload,
-                })
-            }
-            Payloads::RefreshKey(payload) => Claims::RefreshKey(RefreshKeyClaims {
-                iat: iat.unix_timestamp(),
-                exp,
-                iss,
-                payload,
-            }),
+        Claims {
+            iss,
+            iat: iat.unix_timestamp(),
+            exp,
+            payload: String::from(""),
         }
+    }
+}
+const JWT_ACCESS_COOKIE_NAME: &str = "jwt-access";
+const JWT_REFRESH_COOKIE_NAME: &str = "jwt-refresh";
+
+#[async_trait]
+impl<S> FromRequestParts<S> for Claims
+where
+    S: Send + Sync,
+{
+    type Rejection = Response;
+
+    async fn from_request_parts(parts: &mut Parts, state: &S) -> Result<Self, Self::Rejection> {
+        let jar = parts
+            .extract::<CookieJar>()
+            .await
+            .map_err(|err| err.into_response())?;
+        let Some(cookie) = jar.get(JWT_ACCESS_COOKIE_NAME) else {
+            return Err(StatusCode::FORBIDDEN.into_response());
+        };
+
+        // let claims = decode_jwt(cookie.value(), )
+        todo!()
     }
 }
