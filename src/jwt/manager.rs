@@ -8,7 +8,7 @@ use time::Duration;
 
 use super::model::PayloadKind;
 
-pub fn create_token(payload: PayloadKind, expiration: Duration) -> Result<String, JwtError> {
+pub fn encode_token(payload: PayloadKind, expiration: Duration) -> Result<String, JwtError> {
     let private_key = env::var("JWT_SECRET").expect("JWT_SECRET must be set");
     let encoding_key = EncodingKey::from_ed_pem(private_key.as_bytes()).unwrap();
 

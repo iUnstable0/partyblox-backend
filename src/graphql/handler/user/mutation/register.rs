@@ -10,7 +10,7 @@ use crate::errors::ServiceError;
 use crate::graphql::mutation::Mutation;
 use crate::graphql::shared_schema::Token;
 
-use crate::jwt::{manager::create_token, model::UserToken};
+use crate::jwt::{manager::encode_token, model::UserToken};
 
 #[Object]
 impl Mutation {

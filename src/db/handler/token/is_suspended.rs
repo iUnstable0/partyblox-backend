@@ -8,15 +8,11 @@ pub async fn invoke(ctx: &MongoDB, token: &String) -> Result<bool, MongoError> {
         "token": token
     };
 
-    match MongoDB::collection::<SuspendedTokenModel>(&ctx, "suspended_tokens")
-        .await
-        .find_one(filter, None)
-        .await
-    {
-        Ok(data) => match data {
-            Some(_) => Ok(true),
-            None => Ok(false),
-        },
-        Err(e) => Err(e),
-    }
+    Ok(
+        MongoDB::collection::<SuspendedTokenModel>(&ctx, "suspended_tokens")
+            .await
+            .find_one(filter, None)
+            .await?
+            .is_some(),
+    )
 }
