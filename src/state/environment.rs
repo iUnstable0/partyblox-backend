@@ -13,7 +13,7 @@ pub enum Environment {
 impl Environment {
     pub fn from_env() -> Self {
         var("ENVIRONMENT")
-            .inspect_err(|e| warn!("ENVIRONMENT not found, using default"))
+            .inspect_err(|_| warn!("ENVIRONMENT not found, using default"))
             .ok()
             .map(|var| var.parse().unwrap())
             .unwrap_or_default()
@@ -46,6 +46,7 @@ impl Display for Environment {
         )
     }
 }
+
 impl FromStr for Environment {
     type Err = String;
 

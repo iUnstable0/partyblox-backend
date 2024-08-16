@@ -66,6 +66,7 @@ impl UserModel {
     }
 }
 
+// Private create user struct for system use that admins can override some fields
 #[derive(Debug, Validate, Deserialize)]
 pub struct PrivateCreateUser {
     #[validate(email(message = "Invalid email"))]

@@ -32,7 +32,8 @@ impl MongoDB {
     pub async fn new() -> Self {
         dotenvy::dotenv().ok();
 
-        let uri = env::var("MONGODB").expect("MONGODB must be set to valid connection string");
+        let uri = env::var("MONGODB_CONNECTION_STRING")
+            .expect("MONGODB_CONNECTION_STRING must be set to a valid connection string");
 
         let client = Client::with_uri_str(uri)
             .await

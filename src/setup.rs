@@ -24,7 +24,7 @@ pub fn init_tracing_subscriber() {
 
 pub fn init_sentry(environment: &Environment) -> Option<ClientInitGuard> {
     let sentry_dsn = env::var("SENTRY_DSN")
-        .inspect_err(|e| warn!("SENTRY_DNS is not set"))
+        .inspect_err(|_| warn!("SENTRY_DSN is not set"))
         .ok()?;
 
     info!("Setting up Sentry");
@@ -64,6 +64,7 @@ impl Port {
         if env.is_dev() {
             return Self::try_from_env().unwrap_or_default();
         }
+
         Self::from_env()
     }
 }

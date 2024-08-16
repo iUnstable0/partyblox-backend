@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use std::ops::Add;
 use time::{Duration, OffsetDateTime};
 
-use crate::state::secrets::JwtKeys;
+use crate::state::secrets::JWTKeys;
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct UserToken {
@@ -54,14 +54,14 @@ impl Claims {
         }
     }
 }
-const JWT_ACCESS_COOKIE_NAME: &str = "jwt-access";
-const JWT_REFRESH_COOKIE_NAME: &str = "jwt-refresh";
+const JWT_ACCESS_COOKIE_NAME: &str = "token";
+const JWT_REFRESH_COOKIE_NAME: &str = "refresh-token";
 
 #[async_trait]
 impl<S> FromRequestParts<S> for Claims
 where
     S: Send + Sync,
-    JwtKeys: FromRef<S>,
+    JWTKeys: FromRef<S>,
 {
     type Rejection = Response;
 
@@ -70,7 +70,7 @@ where
             .extract::<CookieJar>()
             .await
             .map_err(|err| err.into_response())?;
-        let keys = JwtKeys::from_ref(state);
+        let keys = JWTKeys::from_ref(state);
         let Some(cookie) = jar.get(JWT_ACCESS_COOKIE_NAME) else {
             return Err(StatusCode::FORBIDDEN.into_response());
         };

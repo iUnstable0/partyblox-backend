@@ -9,6 +9,10 @@
   <component name="ChangeListManager">
     <list default="true" id="0ff38fc5-dda6-47b4-9f82-8c86ec8f60ec" name="Changes" comment="clean matching">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/db/mongo.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/db/mongo.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/setup.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/setup.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/state/environment.rs" beforeDir="false" afterPath="$PROJECT_DIR$/src/state/environment.rs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,7 +41,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/iUnstable0/partyblox-backend.git&quot;,
-    &quot;accountId&quot;: &quot;5e592711-eda0-4e7a-8b9b-aaa78466685e&quot;
+    &quot;accountId&quot;: &quot;86aea19a-f10d-4c63-8ea8-6cc48a9da374&quot;
   }
 }</component>
   <component name="MacroExpansionManager">
@@ -161,7 +165,7 @@
     </recent_temporary>
   </component>
   <component name="RustProjectSettings">
-    <option name="toolchainHomeDirectory" value="/usr/bin" />
+    <option name="toolchainHomeDirectory" value="$USER_HOME$/.cargo/bin" />
   </component>
   <component name="RustfmtProjectSettings">
     <option name="useRustfmt" value="true" />
@@ -200,6 +204,8 @@
       <workItem from="1722781538764" duration="1348000" />
       <workItem from="1722841190429" duration="11746000" />
       <workItem from="1722853626737" duration="1938000" />
+      <workItem from="1723624909003" duration="41000" />
+      <workItem from="1723624957953" duration="1427000" />
     </task>
     <task id="LOCAL-00001" summary="make it compile">
       <option name="closed" value="true" />

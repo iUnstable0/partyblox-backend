@@ -60,8 +60,12 @@ pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, Str
 
         email_verified: input.email_verified,
 
+        // Ability to skip email verification
         email_code_enabled: input.email_code_enabled,
+
+        // Cant do the same here cuz yk what i mean lol
         authenticator_app_enabled: false,
+
         created_at: OffsetDateTime::now_utc(),
 
         key_used: input.key_used,

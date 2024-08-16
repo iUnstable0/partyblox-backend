@@ -5,39 +5,42 @@ use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::{json, Value};
 use time::Duration;
 
-const PRIVATE_KEY_PATH: &str = "./private_key.pem";
-const PUBLIC_KEY_PATH: &str = "./public_key.pem";
+use std::env;
 
 #[derive(Clone)]
 pub struct Secrets {
-    jwt: JwtKeys,
+    jwt: JWTKeys,
 }
 
 impl Secrets {
     pub fn new() -> Self {
         Self {
-            jwt: JwtKeys::new(),
+            jwt: JWTKeys::new(),
         }
     }
 }
 
 #[derive(Clone)]
-pub struct JwtKeys {
+pub struct JWTKeys {
     header: Header,
     validation: Validation,
     encoding: EncodingKey,
     decoding: DecodingKey,
 }
 
-impl JwtKeys {
+impl JWTKeys {
     fn new() -> Self {
-        let file = std::fs::read(PRIVATE_KEY_PATH).unwrap();
-        let encoding = EncodingKey::from_ed_pem(&file).unwrap();
-        let file = std::fs::read(PUBLIC_KEY_PATH).unwrap();
-        let decoding = DecodingKey::from_ed_pem(&file).unwrap();
+        dotenvy::dotenv().ok();
+
+        let private_key = env::var("JWT_SECRET").expect("JWT_SECRET must be set");
+        let encoding = EncodingKey::from_ed_pem(private_key.as_bytes()).unwrap();
+
+        let public_key = env::var("JWT_PUBLIC").expect("JWT_PUBLIC must be set");
+        let decoding = DecodingKey::from_ed_pem(public_key.as_bytes()).unwrap();
 
         let header = Header::new(Algorithm::EdDSA);
         let mut validation = Validation::new(Algorithm::EdDSA);
+
         validation.set_issuer(&["partyblox"]);
         validation.set_required_spec_claims(&["exp", "iss"]);
 
@@ -66,6 +69,7 @@ fn pem() {
         .unwrap();
 
     let token = keys.decode::<serde_json::Value>(&token).unwrap();
+
     assert!(token.get("iss").is_some());
     assert!(token.get("exp").is_some())
 }

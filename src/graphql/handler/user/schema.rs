@@ -2,6 +2,7 @@ use async_graphql::{InputObject, SimpleObject};
 use serde::Deserialize;
 use validator::Validate;
 
+// Public user struct for the public facing API (user info)
 #[derive(SimpleObject)]
 pub struct User {
     pub _id: String,
@@ -24,6 +25,7 @@ pub struct User {
     pub password_session: String,
 }
 
+// Public create user struct for the public facing API
 #[derive(InputObject, Validate, Deserialize)]
 pub struct PublicCreateUser {
     pub email: String,
