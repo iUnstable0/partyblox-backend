@@ -2,10 +2,8 @@ use argon2::{
     password_hash::{rand_core::OsRng, PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
     Argon2,
 };
-use std::clone;
-use std::ptr::hash;
-use time::format_description::well_known::Rfc3339;
-use time::OffsetDateTime;
+use std::{clone, ptr::hash};
+use time::{format_description::well_known::Rfc3339, OffsetDateTime};
 use uuid::Uuid;
 use validator::{Validate, ValidationErrorsKind};
 
@@ -73,9 +71,10 @@ pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, Str
         session: Uuid::new_v4().to_string(),
         password_session: Uuid::new_v4().to_string(),
 
+        refresh_tokens: vec![],
+
         password: password_hash,
         authenticator_app_secret: None,
-        refresh_tokens: vec![],
     };
 
     match MongoDB::collection::<UserModel>(&ctx, "users")

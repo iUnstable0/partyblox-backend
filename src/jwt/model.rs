@@ -13,6 +13,9 @@ use time::{Duration, OffsetDateTime};
 
 use crate::state::secrets::JWTKeys;
 
+const JWT_ACCESS_COOKIE_NAME: &str = "token";
+const JWT_REFRESH_COOKIE_NAME: &str = "refresh-token";
+
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct UserToken {
     pub _id: String,
@@ -54,8 +57,6 @@ impl Claims {
         }
     }
 }
-const JWT_ACCESS_COOKIE_NAME: &str = "token";
-const JWT_REFRESH_COOKIE_NAME: &str = "refresh-token";
 
 #[async_trait]
 impl<S> FromRequestParts<S> for Claims
@@ -71,6 +72,7 @@ where
             .await
             .map_err(|err| err.into_response())?;
         let keys = JWTKeys::from_ref(state);
+
         let Some(cookie) = jar.get(JWT_ACCESS_COOKIE_NAME) else {
             return Err(StatusCode::FORBIDDEN.into_response());
         };

@@ -1,6 +1,5 @@
 use super::super::schema::PublicCreateUser;
 use async_graphql::{Context, Object};
-use time::Duration;
 
 use crate::db::models::user::PrivateCreateUser;
 use crate::db::mongo::MongoDB;
@@ -46,16 +45,19 @@ impl Mutation {
             }
         })?;
 
+        let user_token = create_token(
+            Payloads::User(UserToken {
+                _id: user_info._id,
+                session: user_info.session,
+                password_session: user_info.password_session,
+            }),
+            Duration::days(3),
+        )?;
+
         todo!()
+
         //
-        // let user_token = create_token(
-        //     Payloads::User(UserToken {
-        //         _id: user_info._id,
-        //         session: user_info.session,
-        //         password_session: user_info.password_session,
-        //     }),
-        //     Duration::days(3),
-        // )?;
+        //
 
         // // FIXME
         // Ok(create_token(
