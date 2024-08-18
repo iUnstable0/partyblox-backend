@@ -32,6 +32,7 @@ mod regex;
 mod routes;
 mod setup;
 mod state;
+mod validators;
 
 type AppSchema = Schema<Query, Mutation, EmptySubscription>;
 

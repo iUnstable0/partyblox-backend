@@ -1,8 +1,56 @@
 use async_graphql::{Error as GraphQLError, ErrorExtensions};
+use mongodb::error as MongoDBError;
+use once_cell::sync::Lazy;
 use serde::Serialize;
+use std::collections::HashMap;
 use thiserror::Error;
 
-use mongodb::error as MongoDBError;
+static ERROR_MESSAGES: Lazy<HashMap<&'static str, &'static str>> = Lazy::new(|| {
+    let mut m = HashMap::new();
+
+    m.insert(
+        "password-invalid-length",
+        "Password must be between 8 and 200 characters",
+    );
+    m.insert("password-contains-spaces", "Password cannot contain spaces");
+    m.insert(
+        "password-uppercase-missing",
+        "Password must contain at least one uppercase letter",
+    );
+    m.insert(
+        "password-lowercase-missing",
+        "Password must contain at least one lowercase letter",
+    );
+    m.insert(
+        "password-number-missing",
+        "Password must contain at least one number",
+    );
+    m.insert(
+        "password-special-missing",
+        "Password must contain at least one special character",
+    );
+
+    m.insert(
+        "username-invalid-length",
+        "Username must be between 3 and 20 characters",
+    );
+    m.insert(
+        "username-invalid-characters",
+        "Username must only contain letters, numbers, and underscores",
+    );
+    m.insert(
+        "username-underscore-limit",
+        "Username cannot contain more than one underscore",
+    );
+    m.insert(
+        "username-underscore-placement",
+        "Username cannot start or end with an underscore",
+    );
+
+    m.insert("email-invalid", "Invalid email address");
+
+    m
+});
 
 #[derive(Debug, Clone, Error, Serialize)]
 pub enum ServiceError {
@@ -26,6 +74,13 @@ pub fn extract_mongo_error(err: &MongoDBError::Error) -> Option<(i32, String)> {
         }
         _ => None,
     }
+}
+
+pub fn translate_error(error_code: &str) -> String {
+    ERROR_MESSAGES
+        .get(error_code)
+        .map(|&msg| msg.to_string())
+        .unwrap_or_else(|| format!("Unknown error: {}", error_code))
 }
 
 impl ErrorExtensions for ServiceError {

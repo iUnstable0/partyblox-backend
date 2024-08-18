@@ -32,14 +32,14 @@ impl JWTKeys {
     fn new() -> Self {
         dotenvy::dotenv().ok();
 
+        let header = Header::new(Algorithm::EdDSA);
+        let mut validation = Validation::new(Algorithm::EdDSA);
+
         let private_key = env::var("JWT_SECRET").expect("JWT_SECRET must be set");
         let encoding = EncodingKey::from_ed_pem(private_key.as_bytes()).unwrap();
 
         let public_key = env::var("JWT_PUBLIC").expect("JWT_PUBLIC must be set");
         let decoding = DecodingKey::from_ed_pem(public_key.as_bytes()).unwrap();
-
-        let header = Header::new(Algorithm::EdDSA);
-        let mut validation = Validation::new(Algorithm::EdDSA);
 
         validation.set_issuer(&["partyblox"]);
         validation.set_required_spec_claims(&["exp", "iss"]);
@@ -51,9 +51,11 @@ impl JWTKeys {
             decoding,
         }
     }
+
     pub fn encode<T: Serialize>(&self, claims: &T) -> jsonwebtoken::errors::Result<String> {
         encode(&self.header, claims, &self.encoding)
     }
+
     pub fn decode<T: DeserializeOwned>(&self, token: &str) -> jsonwebtoken::errors::Result<T> {
         Ok(decode(token, &self.decoding, &self.validation)?.claims)
     }
@@ -61,7 +63,7 @@ impl JWTKeys {
 
 #[test]
 fn pem() {
-    let keys = JwtKeys::new();
+    let keys = JWTKeys::new();
     let exp =
         jsonwebtoken::get_current_timestamp() + time::Duration::days(60).whole_seconds() as u64;
     let token = keys

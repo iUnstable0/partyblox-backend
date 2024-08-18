@@ -7,15 +7,10 @@ use mongodb::{
     options::IndexOptions,
     IndexModel,
 };
-use time::format_description::well_known::Rfc3339;
-use time::OffsetDateTime;
+use time::{format_description::well_known::Rfc3339, OffsetDateTime};
 
 use crate::graphql::handler::user::schema::User;
-
-use crate::regex::{
-    PASSWORD_LOWERCASE, PASSWORD_NUMBER, PASSWORD_SPACES, PASSWORD_SPECIAL, PASSWORD_UPPERCASE,
-    USERNAME_ALLOWED_CHARACTERS, USERNAME_UNDERSCORE_LIMIT, USERNAME_UNDERSCORE_PLACEMENT,
-};
+use crate::validators::{validate_email, validate_password, validate_username};
 
 impl UserModel {
     // Sanitize = remove data that's not supposed to be shown to the front user
@@ -69,27 +64,12 @@ impl UserModel {
 // Private create user struct for system use that admins can override some fields
 #[derive(Debug, Validate, Deserialize)]
 pub struct PrivateCreateUser {
-    #[validate(email(message = "Invalid email"))]
+    #[validate(custom(function = "validate_email"))]
     pub email: String,
 
     #[validate(
-        length(
-            min = 3,
-            max = 20,
-            message = "Username must be between 3 and 20 characters"
-        ),
-        regex(
-            path = "USERNAME_ALLOWED_CHARACTERS",
-            message = "Username must only contain alphanumeric characters and underscores"
-        ),
-        regex(
-            path = "USERNAME_UNDERSCORE_LIMIT",
-            message = "Username must contain no more than 1 underscore"
-        ),
-        regex(
-            path = "USERNAME_UNDERSCORE_PLACEMENT",
-            message = "Username must not start or end with an underscore"
-        )
+        length(min = 3, max = 20, code = "username-invalid-length"),
+        custom(function = "validate_username")
     )]
     pub username: String,
 
@@ -104,28 +84,8 @@ pub struct PrivateCreateUser {
     pub key_used: String,
 
     #[validate(
-        length(
-            min = 8,
-            max = 200,
-            message = "Password must be between 8 and 200 characters"
-        ),
-        regex(path = "PASSWORD_SPACES", message = "Password must not contain spaces"),
-        regex(
-            path = "PASSWORD_UPPERCASE",
-            message = "Password must contain at least one uppercase letter"
-        ),
-        regex(
-            path = "PASSWORD_LOWERCASE",
-            message = "Password must contain at least one lowercase letter"
-        ),
-        regex(
-            path = "PASSWORD_NUMBER",
-            message = "Password must contain at least one number"
-        ),
-        regex(
-            path = "PASSWORD_SPECIAL",
-            message = "Password must contain at least one special character"
-        )
+        length(min = 8, max = 200, code = "password-invalid-length",),
+        custom(function = "validate_password")
     )]
     pub password: String,
 }
