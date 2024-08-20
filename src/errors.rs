@@ -4,6 +4,7 @@ use once_cell::sync::Lazy;
 use serde::Serialize;
 use std::collections::HashMap;
 use thiserror::Error;
+use validator::{ValidationErrors, ValidationErrorsKind};
 
 static ERROR_MESSAGES: Lazy<HashMap<&'static str, &'static str>> = Lazy::new(|| {
     let mut m = HashMap::new();
@@ -74,6 +75,44 @@ pub fn extract_mongo_error(err: &MongoDBError::Error) -> Option<(i32, String)> {
         }
         _ => None,
     }
+}
+
+pub fn extract_validation_error(e: ValidationErrors) -> String {
+    // let mut error_messages: Vec<String> = Vec::new();
+
+    // for (_, error) in e.errors() {
+    //     match error {
+    //         validator::ValidationErrorsKind::Field(validation_errors) => {
+    //             for validation_error in validation_errors {
+    //                 let code = &validation_error.code;
+
+    //                 error_messages.push(format!("BadRequest: {}", translate_error(code)));
+    //             }
+    //         }
+    //         _ => (),
+    //     }
+    // }
+
+    // error_messages[0].clone()
+
+    let error_messages = e
+        .errors()
+        .iter()
+        .flat_map(|(_, error)| match error {
+            ValidationErrorsKind::Field(validation_errors) => validation_errors
+                .iter()
+                .map(|validation_error| {
+                    format!("BadRequest: {}", translate_error(&validation_error.code))
+                })
+                .collect::<Vec<String>>(),
+            _ => vec![],
+        })
+        .collect::<Vec<String>>();
+
+    error_messages
+        .first()
+        .cloned()
+        .unwrap_or_else(|| "Unknown error".to_string())
 }
 
 pub fn translate_error(error_code: &str) -> String {

@@ -39,7 +39,7 @@ pub static PASSWORD_SPACES: Lazy<Regex> = Lazy::new(|| Regex::new(r"^\S+$").unwr
 pub static PASSWORD_UPPERCASE: Lazy<Regex> = Lazy::new(|| Regex::new(r"[A-Z]").unwrap());
 // Match if the password contains at least one lowercase letter
 pub static PASSWORD_LOWERCASE: Lazy<Regex> = Lazy::new(|| Regex::new(r"[a-z]").unwrap());
-// Match if the password contains at least one number
+// Match if the password contaivalins at least one number
 pub static PASSWORD_NUMBER: Lazy<Regex> = Lazy::new(|| Regex::new(r"[0-9]").unwrap());
 // Match if the password contains at least one special character
 pub static PASSWORD_SPECIAL: Lazy<Regex> = Lazy::new(|| Regex::new(r"[^a-zA-Z0-9]").unwrap());

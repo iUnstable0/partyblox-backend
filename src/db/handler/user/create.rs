@@ -6,36 +6,38 @@ use std::{clone, ptr::hash};
 use time::{format_description::well_known::Rfc3339, OffsetDateTime};
 use uuid::Uuid;
 use validator::{Validate, ValidationErrorsKind};
-// use garde::Validate;
 
 use crate::db::models::user::{PrivateCreateUser, UserModel};
 use crate::db::mongo::MongoDB;
 
-use crate::graphql::handler::user::schema::User;
+use crate::errors::{extract_mongo_error, extract_validation_error};
 
-use crate::errors::{extract_mongo_error, translate_error};
+use crate::graphql::handler::user::schema::User;
 
 pub async fn invoke(ctx: &MongoDB, input: PrivateCreateUser) -> Result<User, String> {
     // let res = input.validate();
+    //
 
-    input.validate().map_err(|e| {
-        let mut error_messages: Vec<String> = Vec::new();
+    input.validate().map_err(|e| extract_validation_error(e))?;
 
-        for (_, error) in e.errors() {
-            match error {
-                ValidationErrorsKind::Field(validation_errors) => {
-                    for validation_error in validation_errors {
-                        let code = &validation_error.code;
+    // input.validate().map_err(|e| {
+    //     let mut error_messages: Vec<String> = Vec::new();
 
-                        error_messages.push(format!("BadRequest: {}", translate_error(code)));
-                    }
-                }
-                _ => (),
-            }
-        }
+    //     for (_, error) in e.errors() {
+    //         match error {
+    //             ValidationErrorsKind::Field(validation_errors) => {
+    //                 for validation_error in validation_errors {
+    //                     let code = &validation_error.code;
 
-        error_messages[0].clone()
-    })?;
+    //                     error_messages.push(format!("BadRequest: {}", translate_error(code)));
+    //                 }
+    //             }
+    //             _ => (),
+    //         }
+    //     }
+
+    //     error_messages[0].clone()
+    // })?;
 
     // input.validate().map_err(|e| {
     //     println!("theres an err!");
