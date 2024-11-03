@@ -109,6 +109,19 @@ pub fn extract_validation_error(e: ValidationErrors) -> String {
         })
         .collect::<Vec<String>>();
 
+    e.errors()
+        .iter()
+        .flat_map(|(_, error)| match error{
+            ValidationErrorsKind::Field(validation_errors) => validation_errors
+                .iter()
+                .map(|validation_error| {
+                    format!("BadRequest: {}", translate_error(&validation_error.code))
+                })
+                .collect::<Vec<String>>(),
+            _ => vec![],
+        })
+        .collect::<Vec<String>>()
+
     error_messages
         .first()
         .cloned()
