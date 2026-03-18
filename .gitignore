@@ -1,3 +1,4 @@
+#// Ignore .idea/copilot/chatSessions and its content
 # Created by https://www.toptal.com/developers/gitignore/api/macos,jetbrains+all,rust
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos,jetbrains+all,rust
 
@@ -139,3 +140,8 @@ target/
 *.pdb
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,jetbrains+all,rust
+/.idea/copilot
+
+*.env
+!.env.example
+*.pem

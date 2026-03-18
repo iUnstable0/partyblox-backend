@@ -1,53 +1,90 @@
-extern crate dotenv;
+// use std::error::Error;
 
-use dotenv::dotenv;
-use std::env;
+use ::sentry::integrations::tower::NewSentryLayer;
+use async_graphql::{
+    http::{playground_source, GraphQLPlaygroundConfig, GraphiQLSource},
+    EmptySubscription, Schema,
+};
+use async_graphql_axum::{GraphQL, GraphQLRequest, GraphQLResponse};
+use axum::{
+    debug_handler,
+    extract::{Request, State},
+    response::{Html, IntoResponse},
+    routing::{get, post},
+    Router,
+};
+use db::mongo::MongoDB;
+use graphql::{mutation::Mutation, query::Query};
+use setup::Port;
+use state::{environment::Environment, AppState};
+use tokio::net::TcpListener;
+use tower::ServiceBuilder;
+use tower_http::cors::CorsLayer;
 
-use actix_cors::Cors;
-use actix_web::{get, middleware, route, web, App, HttpResponse, HttpServer, Responder};
-use actix_web_lab::respond::Html;
-use juniper::http::{graphiql::graphiql_source, GraphQLRequest};
+#[macro_use]
+pub extern crate tracing;
 
-mod models;
+mod db;
+mod errors;
+mod graphql;
+mod jwt;
+mod regex;
 mod routes;
-mod schemas;
+mod setup;
+mod state;
+mod validators;
 
-use crate::schemas::schema::{create_schema, Schema};
+type AppSchema = Schema<Query, Mutation, EmptySubscription>;
 
-#[get("/graphiql")]
-async fn graphql_playground() -> impl Responder {
-    Html(graphiql_source("/graphql", None))
+#[debug_handler]
+async fn gql(State(schema): State<AppSchema>, req: GraphQLRequest) -> GraphQLResponse {
+    schema.execute(req.into_inner()).await.into()
 }
 
-#[route("/graphql", method = "GET", method = "POST")]
-async fn graphql(st: web::Data<Schema>, data: web::Json<GraphQLRequest>) -> impl Responder {
-    let user = data.execute(&st, &()).await;
-    HttpResponse::Ok().json(user)
+async fn playground() -> impl IntoResponse {
+    Html(playground_source(GraphQLPlaygroundConfig::new("/gqli")))
+}
+
+async fn graphiql() -> impl IntoResponse {
+    Html(GraphiQLSource::build().endpoint("/gql").finish())
 }
 
 #[tokio::main]
-async fn main() -> std::io::Result<()> {
-    dotenv().ok();
+async fn main() -> Result<(), std::io::Error> {
+    dotenvy::dotenv().ok();
 
-    env_logger::init_from_env(env_logger::Env::new().default_filter_or("info"));
+    let environment: Environment = Environment::from_env();
 
-    let schema = std::sync::Arc::new(create_schema());
+    let _guard = setup::init_sentry(&environment);
 
-    let port = env::var("PORT").unwrap_or_else(|_| "3000".to_string());
+    setup::init_tracing_subscriber();
 
-    log::info!("Starting server at http://127.0.0.1:{}", port);
-    log::info!("Playground running at http://127.0.0.1:{}/graphiql", port);
+    info!("Environment: {environment}");
 
-    HttpServer::new(move || {
-        App::new()
-            .app_data(web::Data::from(schema.clone()))
-            .service(graphql)
-            .service(graphql_playground)
-            .service(routes::ping::ping)
-            .wrap(Cors::permissive())
-            .wrap(middleware::Logger::default())
-    })
-    .bind(("127.0.0.1", 8080))?
-    .run()
-    .await
+    let sentry_layer = ServiceBuilder::new().layer(NewSentryLayer::<Request>::new_from_top());
+
+    let port = Port::get(&environment);
+    let listener = TcpListener::bind(format!("127.0.0.1:{port}"))
+        .await
+        .unwrap();
+    let addr = listener.local_addr().unwrap();
+
+    let db = MongoDB::new().await;
+    let schema = Schema::build(Query, Mutation, EmptySubscription)
+        .data(db.clone())
+        .finish();
+
+    info!("Starting server at http://{}", addr);
+    info!("Playground running at http://{addr}/gqli");
+
+    let state = AppState::new(db, environment);
+    let router = Router::new()
+        .route("/", get(|| async { Html("<h1>Hello bobux</h1>") }))
+        .route("/gql", get(graphiql).post_service(GraphQL::new(schema)))
+        .route("/gqli", get(playground))
+        .layer(CorsLayer::permissive())
+        .layer(sentry_layer)
+        .with_state(state);
+
+    axum::serve(listener, router).await
 }
