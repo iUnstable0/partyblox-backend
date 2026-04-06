@@ -10,7 +10,7 @@ edition = "2021"
 futures = "0.3.30"
 env_logger = "0.11.3"
 dotenvy = "0.15.7"
-time = { version = "0.3.36", features = ["serde"] }
+time = { version = "0.3.47", features = ["serde"] }
 serde = "1.0.197"
 async-graphql = "7.0.3"
 async-graphql-axum = "7.0.7"
